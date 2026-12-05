@@ -12,13 +12,24 @@ import { loaderDone, avatarReady, setLenis } from '@/lib/boot.js';
 function landOnHash(lenis) {
   const target = location.hash.length > 1 && document.querySelector(location.hash);
   if (!target) return;
-  const timeout = new Promise((r) => setTimeout(r, 2500));
-  Promise.race([avatarReady, timeout]).then(() => requestAnimationFrame(() => {
-    ScrollTrigger.refresh();
+  const jump = () => requestAnimationFrame(land);
+  const land = () => {
     const y = target.getBoundingClientRect().top + window.scrollY;
-    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    // Lenis clamps to the page height it last measured; a new pin spacer makes that stale.
+    if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); }
     else window.scrollTo(0, y);
-  }));
+  };
+  // Pins created later (What I Do builds its pin after the avatar loads) refresh ScrollTrigger and
+  // shift the target: re-land after every refresh for a few seconds, until the visitor scrolls.
+  const stop = () => {
+    ScrollTrigger.removeEventListener('refresh', jump);
+    ['wheel', 'touchstart', 'keydown'].forEach((e) => window.removeEventListener(e, stop));
+  };
+  ScrollTrigger.addEventListener('refresh', jump);
+  ['wheel', 'touchstart', 'keydown'].forEach((e) => window.addEventListener(e, stop, { passive: true }));
+  setTimeout(stop, 6000);
+  const timeout = new Promise((r) => setTimeout(r, 2500));
+  Promise.race([avatarReady, timeout]).then(() => requestAnimationFrame(() => ScrollTrigger.refresh()));
 }
 
 /** Starts Lenis + ScrollTrigger once the loader has finished. Renders nothing. */

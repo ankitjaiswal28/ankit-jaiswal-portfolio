@@ -77,6 +77,23 @@ const content = {
     { title: 'HR & Enterprise Operations', text: 'HR management, employee onboarding, workflow automation, and document processing.', icon: 'people' },
   ],
 
+  // Labels inside the case-study signature animations (spec §3 + project overviews).
+  anims: {
+    ecm: {
+      monolith: 'Monolith', micro: 'Microservices', gateway: 'Kong API Gateway', queue: 'RabbitMQ',
+      query: 'employees with salary ≥ 50,000', filter: 'salary ≥ 50,000', search: 'Search',
+      steps: ['Filters', 'Permission check', 'Results'], target: '~2 s target',
+    },
+    fams: { steps: ['Register', 'Tag (QR / RFID)', 'Transfer', 'Audit', 'Retire'], finder: 'Asset Finder' },
+    vms: {
+      steps: ['Scan site QR', 'Fill form', 'Choose host', 'Host approves', 'Visitor QR', 'Desk scan', 'Checked in'],
+      channels: ['Teams', 'SMS', 'Email'],
+    },
+    syncvault: { client: 'Windows client', drive: 'Virtual drive' },
+    onboarding: { steps: ['Sign in with SSO', 'Fill forms', 'Upload documents', 'Give consent', 'Onboarding complete'] },
+    addins: { apps: ['Word', 'Excel', 'PowerPoint'], vault: 'DMS', steps: ['Check out', 'Edit', 'Save as new version', 'Check in'] },
+  },
+
   projects: [
     {
       id: 'ecm',
