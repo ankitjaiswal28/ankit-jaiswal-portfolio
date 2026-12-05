@@ -5,6 +5,7 @@ import '@/styles/sections/hero.css';
 import '@/styles/sections/about.css';
 import '@/styles/sections/what.css';
 import '@/styles/sections/career.css';
+import '@/styles/sections/industries.css';
 import content from '@/content.js';
 
 const { identity } = content;
