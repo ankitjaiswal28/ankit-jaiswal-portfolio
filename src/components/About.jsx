@@ -1,0 +1,80 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import content from '@/content.js';
+import { loaderDone } from '@/lib/boot.js';
+import { formatCounter } from '@/lib/counter.js';
+
+export default function About() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    let ctx = null;
+    let cancelled = false;
+    loaderDone.then(async () => {
+      const { reducedMotion, splitLines, gsap } = await import('@/lib/motion.js');
+      if (cancelled || reducedMotion()) return; // markup already shows the final state
+      const root = ref.current;
+      ctx = gsap.context(() => {
+        // Statement: line-by-line rise, then back to plain text so it reflows on resize.
+        const statement = root.querySelector('.about__statement');
+        const split = splitLines(statement);
+        gsap.from(split.lines, {
+          yPercent: 110, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09,
+          scrollTrigger: { trigger: statement, start: 'top 80%', once: true },
+          onComplete: split.revert,
+        });
+
+        gsap.from(root.querySelectorAll('.about__card'), {
+          y: 48, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: root.querySelector('.about__cards'), start: 'top 82%', once: true },
+        });
+
+        // Counters tick once on enter.
+        const nums = [...root.querySelectorAll('.about__num')];
+        nums.forEach((n, i) => { n.textContent = formatCounter(content.stats[i].value, 0); });
+        const state = { p: 0 };
+        gsap.to(state, {
+          p: 1, duration: 1.6, ease: 'power2.out',
+          scrollTrigger: { trigger: root.querySelector('.about__stats'), start: 'top 85%', once: true },
+          onUpdate: () => nums.forEach((n, i) => {
+            const s = content.stats[i];
+            n.textContent = formatCounter(s.value, state.p, s.suffix);
+          }),
+        });
+      }, root);
+    });
+    return () => { cancelled = true; ctx?.revert(); };
+  }, []);
+
+  return (
+    <section id="about" ref={ref}>
+      <div className="about__intro">
+        <h2 className="about__heading">{content.labels.why}</h2>
+        <p className="about__statement">{content.why}</p>
+      </div>
+
+      <div className="about__how">
+        <h2 className="about__subheading">{content.labels.howIWork}</h2>
+        <ul className="about__cards">
+          {content.howIWork.map((c, i) => (
+            <li key={c.title} className="about__card">
+              <span className="about__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <ul className="about__stats">
+        {content.stats.map((s) => (
+          <li key={s.label} className="about__stat">
+            <span className="about__num">{s.value}{s.suffix}</span>
+            <span className="about__stat-label">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

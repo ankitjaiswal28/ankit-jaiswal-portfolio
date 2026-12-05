@@ -17,6 +17,9 @@ const content = {
     marquee: ['TEAM LEAD', 'SOLUTION ARCHITECT', 'FULL-STACK DEVELOPER'],
   },
 
+  // Section headings (spec §2–3).
+  labels: { why: 'Why work with me', howIWork: 'How I work' },
+
   why: "I bring together technical leadership, problem-solving, and hands-on development. I don't just manage tasks or write code — I understand business requirements, translate them into practical technical solutions, guide developers, and stay involved throughout delivery. With experience building enterprise applications and complex integrations, I focus on creating software that is scalable, secure, maintainable, and delivers real business value.",
 
   howIWork: [

@@ -46,3 +46,40 @@ export function splitChars(el) {
 }
 
 export { gsap, ScrollTrigger };
+
+/**
+ * Split an element's text into visual lines: <span class="line"><span class="line__inner">…</span></span>.
+ * Returns { lines: innerSpans[], revert() } — revert restores the plain text.
+ */
+export function splitLines(el) {
+  const text = el.textContent.trim();
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
+  const words = text.split(/\s+/).map((w, i) => {
+    if (i) el.appendChild(document.createTextNode(' '));
+    const s = document.createElement('span');
+    s.className = 'word';
+    s.textContent = w;
+    el.appendChild(s);
+    return s;
+  });
+  const rows = [];
+  let top = null;
+  for (const w of words) {
+    if (w.offsetTop !== top) { rows.push([]); top = w.offsetTop; }
+    rows[rows.length - 1].push(w.textContent);
+  }
+  el.textContent = '';
+  const lines = rows.map((r) => {
+    const line = document.createElement('span');
+    line.className = 'line';
+    line.setAttribute('aria-hidden', 'true');
+    const inner = document.createElement('span');
+    inner.className = 'line__inner';
+    inner.textContent = r.join(' ');
+    line.appendChild(inner);
+    el.appendChild(line);
+    return inner;
+  });
+  return { lines, revert: () => { el.textContent = text; } };
+}
