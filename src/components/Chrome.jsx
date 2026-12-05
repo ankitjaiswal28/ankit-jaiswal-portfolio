@@ -11,8 +11,12 @@ const Icon = {
   mail: <svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l10 6.3 10-6.3V6H2zm20 2.9-9.5 6a1 1 0 0 1-1 0L2 8.9V18h20V8.9z" /></svg>,
 };
 
-/** Top nav, left social rail, custom cursor, and smooth in-page anchor scrolling. */
-export default function Chrome() {
+/**
+ * Top nav, left social rail, custom cursor, and smooth in-page anchor scrolling.
+ * On other pages (case studies) pass home={false}: nav links then point back to the home page.
+ */
+export default function Chrome({ home = true }) {
+  const base = home ? '' : '/';
   const { name, email, github, linkedin } = content.identity;
   const cursorRef = useRef(null);
 
@@ -47,10 +51,10 @@ export default function Chrome() {
   return (
     <>
       <header className="nav">
-        <a className="nav__logo" href="#hero">{name}</a>
+        <a className="nav__logo" href={home ? '#hero' : '/'}>{name}</a>
         <a className="nav__email" href={`mailto:${email}`}>{email}</a>
         <nav className="nav__links" aria-label="Primary">
-          <a href="#about">About</a><a href="#projects">Work</a><a href="#contact">Contact</a>
+          <a href={`${base}#about`}>About</a><a href={`${base}#projects`}>Work</a><a href={`${base}#contact`}>Contact</a>
         </nav>
       </header>
       <aside className="rail" aria-label="Social links">

@@ -6,6 +6,8 @@ import '@/styles/sections/about.css';
 import '@/styles/sections/what.css';
 import '@/styles/sections/career.css';
 import '@/styles/sections/industries.css';
+import '@/styles/sections/projects.css';
+import '@/styles/sections/case-study.css';
 import content from '@/content.js';
 
 const { identity } = content;

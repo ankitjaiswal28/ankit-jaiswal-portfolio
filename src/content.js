@@ -18,7 +18,14 @@ const content = {
   },
 
   // Section headings (spec §2–3).
-  labels: { why: 'Why work with me', howIWork: 'How I work', whatIDo: 'What I Do', career: 'Career', industries: 'Industries' },
+  labels: { why: 'Why work with me', howIWork: 'How I work', whatIDo: 'What I Do', career: 'Career', industries: 'Industries',
+    projects: 'Projects', viewCase: 'View case study', backToWork: 'Back to work',
+    case: {
+      overview: 'Overview', services: 'Services', problem: 'Problem', role: 'My role', stack: 'Stack',
+      features: 'Key features', challenges: 'Challenges', challenge: 'Challenge', solution: 'Solution', outcome: 'Outcome',
+      prev: 'Previous project', next: 'Next project',
+    },
+  },
 
   why: "I bring together technical leadership, problem-solving, and hands-on development. I don't just manage tasks or write code — I understand business requirements, translate them into practical technical solutions, guide developers, and stay involved throughout delivery. With experience building enterprise applications and complex integrations, I focus on creating software that is scalable, secure, maintainable, and delivers real business value.",
 
