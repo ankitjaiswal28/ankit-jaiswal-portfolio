@@ -6,10 +6,10 @@ import What from '@/components/What.jsx';
 import Career from '@/components/Career.jsx';
 import Industries from '@/components/Industries.jsx';
 import Projects from '@/components/Projects.jsx';
+import Stack from '@/components/Stack.jsx';
+import Contact from '@/components/Contact.jsx';
+import Footer from '@/components/Footer.jsx';
 import SmoothScroll from '@/components/SmoothScroll.jsx';
-
-// Sections below the hero are added task by task (see docs/superpowers/plans).
-const UPCOMING = ['stack', 'contact'];
 
 export default function Home() {
   return (
@@ -23,8 +23,10 @@ export default function Home() {
         <Career />
         <Industries />
         <Projects />
-        {UPCOMING.map((id) => <section key={id} id={id} />)}
+        <Stack />
+        <Contact />
       </main>
+      <Footer />
       <SmoothScroll />
     </>
   );

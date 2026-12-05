@@ -7,6 +7,8 @@ import '@/styles/sections/what.css';
 import '@/styles/sections/career.css';
 import '@/styles/sections/industries.css';
 import '@/styles/sections/projects.css';
+import '@/styles/sections/stack.css';
+import '@/styles/sections/contact.css';
 import '@/styles/sections/case-study.css';
 import '@/styles/sections/case-anims.css';
 import content from '@/content.js';

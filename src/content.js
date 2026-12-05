@@ -25,6 +25,16 @@ const content = {
       features: 'Key features', challenges: 'Challenges', challenge: 'Challenge', solution: 'Solution', outcome: 'Outcome',
       prev: 'Previous project', next: 'Next project',
     },
+    stack: { heading: 'Tech stack', all: 'All', hint: 'Move your cursor through the logos — click to scatter them.' },
+    contact: {
+      eyebrow: 'Contact', openTo: 'Open to', or: 'Or reach me directly',
+      name: 'Name', email: 'Email', message: 'Message', send: 'Send message', sending: 'Sending…',
+      errors: { name: 'Please enter your name.', email: 'Please enter a valid email address.', message: 'Please write a short message.' },
+      sent: 'Thanks — your message has been sent.',
+      failed: "Your message couldn't be sent from here.",
+      direct: 'Email me directly',
+      subject: 'Portfolio enquiry',
+    },
   },
 
   why: "I bring together technical leadership, problem-solving, and hands-on development. I don't just manage tasks or write code — I understand business requirements, translate them into practical technical solutions, guide developers, and stay involved throughout delivery. With experience building enterprise applications and complex integrations, I focus on creating software that is scalable, secure, maintainable, and delivers real business value.",
