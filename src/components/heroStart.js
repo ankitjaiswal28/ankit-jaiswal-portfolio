@@ -1,4 +1,5 @@
 import { gsap, splitChars, reducedMotion, coarsePointer } from '../lib/motion.js';
+import { setAvatar } from '../lib/boot.js';
 
 /** Starts the avatar (or fallback) and intro motion. Returns the AvatarStage or null. */
 export async function startHero(avatarBuffer, root) {
@@ -30,6 +31,7 @@ export async function startHero(avatarBuffer, root) {
     canvas.hidden = true;
     fallback.hidden = false;
   }
+  setAvatar(stage);
 
   introMotion(root);
   rotateTitles(root);

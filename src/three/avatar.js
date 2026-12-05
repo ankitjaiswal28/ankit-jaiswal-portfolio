@@ -4,6 +4,12 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 const HEAD = 'mixamorigHead';
 const NECK = 'mixamorigNeck';
 const BLINK = ['eyeBlinkLeft', 'eyeBlinkRight'];
+// The `typing` clip is authored ~0.47 m further forward than where `sit` ends (measured from the GLB),
+// so the model is shifted back by this much in proportion to the typing clip's weight.
+const TYPING_Z = -0.47;
+const TURN = 0.6; // rad (~35°) toward the desk at full scroll pose
+const CAM_HERO = { pos: new THREE.Vector3(0, 1.25, 4.4), target: new THREE.Vector3(0, 1.1, 0) };
+const CAM_DESK = { pos: new THREE.Vector3(0, 1.15, 3.6), target: new THREE.Vector3(0.05, 0.8, 0) };
 
 /**
  * Renders Ankit's rigged avatar. Clips: idle | wave | sit | typing.
@@ -20,8 +26,16 @@ export class AvatarStage {
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-    this.camera.position.set(0, 1.25, 4.4);
-    this.camera.lookAt(0, 1.1, 0);
+    this.camera.position.copy(CAM_HERO.pos);
+    this.camera.lookAt(CAM_HERO.target);
+    this.camTarget = CAM_HERO.target.clone();
+
+    // rig = avatar + desk furniture, turned together by the scroll pose
+    this.rig = new THREE.Group();
+    this.scene.add(this.rig);
+    this.desk = 0;
+    this.deskTarget = 0;
+    this.mirror = null;
 
     this.scene.add(new THREE.HemisphereLight(0xdfeeee, 0x05080a, 1.15));
     const key = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -49,7 +63,8 @@ export class AvatarStage {
     const gltf = await new GLTFLoader().parseAsync(buffer, '');
     this.model = gltf.scene;
     this.model.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; } });
-    this.scene.add(this.model);
+    this.rig.add(this.model);
+    this.buildDesk();
 
     this.head = this.model.getObjectByName(HEAD);
     this.neck = this.model.getObjectByName(NECK);
@@ -60,11 +75,88 @@ export class AvatarStage {
 
     this.mixer = new THREE.AnimationMixer(this.model);
     for (const clip of gltf.animations) this.actions[clip.name] = this.mixer.clipAction(clip);
-    this.mixer.addEventListener('finished', (e) => { if (e.action === this.actions.wave) this.play('idle', { fade: 0.6 }); });
+    this.mixer.addEventListener('finished', (e) => {
+      // only fall back to idle if nothing else (e.g. the What I Do scrub) has taken over meanwhile
+      if (e.action === this.actions.wave && this.current === this.actions.wave) this.play('idle', { fade: 0.6 });
+    });
     this.start();
   }
 
   clipNames() { return Object.keys(this.actions); }
+
+  currentClip() { return this.current?.getClip().name ?? null; }
+
+  /** Hold clip `name` paused at t01 (0..1 of its duration) — for scroll-scrubbed motion. */
+  scrub(name, t01) {
+    const a = this.actions[name];
+    if (!a) return;
+    if (this.current !== a) {
+      a.reset();
+      a.setLoop(THREE.LoopOnce, 1);
+      a.clampWhenFinished = true;
+      a.enabled = true;
+      a.setEffectiveWeight(1);
+      if (this.current) a.crossFadeFrom(this.current, 0.25, false);
+      a.play();
+      this.current = a;
+    }
+    a.paused = true;
+    const d = a.getClip().duration;
+    a.time = THREE.MathUtils.clamp(t01, 0, 1) * (d - 1e-3);
+  }
+
+  /** 0..1 — how far the desk, chair and monitor have risen in. */
+  setDesk(a) { this.deskTarget = THREE.MathUtils.clamp(a, 0, 1); }
+
+  /** Draw frames into another (2D) canvas instead of the hero canvas — one renderer for both sections. */
+  attach(canvas) { this.mirror = { canvas, ctx: canvas.getContext('2d') }; this.resize(); }
+  detach() { this.mirror = null; this.resize(); }
+  get mirroring() { return !!this.mirror; }
+
+  buildDesk() {
+    const g = new THREE.Group();
+    // desk + monitor slide in from the front as he sits back; the chair stays where he sits
+    const front = new THREE.Group();
+    g.add(front);
+    this.deskFront = front;
+    const dark = new THREE.MeshStandardMaterial({ color: 0x0b1418, roughness: 0.55, metalness: 0.35, transparent: true });
+    const edge = new THREE.LineBasicMaterial({ color: 0x2de2c7, transparent: true });
+    this.deskMaterials = [dark, edge];
+    const box = (w, h, d, x, y, z, parent = front) => {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const m = new THREE.Mesh(geo, dark);
+      m.position.set(x, y, z);
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edge));
+      parent.add(m);
+      return m;
+    };
+    // desk (top surface ≈ 0.75 m, just under the typing hands)
+    box(1.2, 0.04, 0.6, 0, 0.73, 0.18);
+    for (const x of [-0.57, 0.57]) for (const z of [-0.09, 0.45]) box(0.03, 0.71, 0.03, x, 0.355, z);
+    box(0.42, 0.015, 0.13, 0, 0.758, -0.02); // keyboard
+    // monitor (screen faces the avatar)
+    box(0.22, 0.012, 0.14, 0, 0.756, 0.45);
+    box(0.04, 0.2, 0.04, 0, 0.85, 0.46);
+    box(0.64, 0.38, 0.025, 0, 1.06, 0.43);
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.34), new THREE.MeshBasicMaterial({ map: codeTexture(), transparent: true }));
+    screen.position.set(0, 1.06, 0.416);
+    screen.rotation.y = Math.PI;
+    front.add(screen);
+    this.deskMaterials.push(screen.material);
+    // chair (seat behind the desk, under the sitting hips)
+    box(0.46, 0.06, 0.46, 0, 0.37, -0.5, g);
+    box(0.46, 0.5, 0.05, 0, 0.7, -0.75, g);
+    box(0.05, 0.34, 0.05, 0, 0.18, -0.5, g);
+    box(0.5, 0.025, 0.06, 0, 0.02, -0.5, g);
+    box(0.06, 0.025, 0.5, 0, 0.02, -0.5, g);
+    // screen glow on face and hands
+    this.screenLight = new THREE.PointLight(0x2de2c7, 0, 2.2);
+    this.screenLight.position.set(0, 1.05, 0.3);
+    front.add(this.screenLight);
+    g.visible = false;
+    this.deskGroup = g;
+    this.rig.add(g);
+  }
 
   play(name, { fade = 0.4, once = false } = {}) {
     const next = this.actions[name];
@@ -85,9 +177,14 @@ export class AvatarStage {
   lookAt(nx, ny) { this.look.tx = nx; this.look.ty = ny; }
 
   resize() {
-    const { clientWidth: w, clientHeight: h } = this.canvas;
+    const target = this.mirror?.canvas ?? this.canvas;
+    const { clientWidth: w, clientHeight: h } = target;
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
+    if (this.mirror) {
+      target.width = this.renderer.domElement.width;
+      target.height = this.renderer.domElement.height;
+    }
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
   }
@@ -105,10 +202,29 @@ export class AvatarStage {
   }
 
   frame() {
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+    const raw = Math.min(this.clock.getDelta(), 0.5);
+    const dt = Math.min(raw, 0.05);
     this.mixer?.update(dt);
+    // frame-rate independent easing (same feel at 30, 60 or 144 Hz)
+    const ease = (rate) => 1 - Math.exp(-rate * raw);
 
-    if (this.model) this.model.rotation.y = THREE.MathUtils.lerp(this.model.rotation.y, -this.scrollPose * 0.6, 0.12);
+    this.rig.rotation.y = THREE.MathUtils.lerp(this.rig.rotation.y, this.scrollPose * TURN, ease(7.5));
+    if (this.model) this.model.position.z = TYPING_Z * (this.actions.typing?.getEffectiveWeight() ?? 0);
+
+    // desk rises in, camera eases from hero framing to desk framing
+    this.desk += (this.deskTarget - this.desk) * ease(7.5);
+    if (Math.abs(this.deskTarget - this.desk) < 0.002) this.desk = this.deskTarget;
+    if (this.deskGroup) {
+      const d = this.desk * this.desk; // ease-in: furniture stays faint until he is mostly seated
+      this.deskGroup.visible = d > 0.005;
+      this.deskGroup.position.y = (d - 1) * 0.15;
+      this.deskFront.position.z = (1 - d) * 0.6;
+      for (const m of this.deskMaterials) m.opacity = d;
+      this.screenLight.intensity = d * 2.5;
+    }
+    this.camera.position.lerpVectors(CAM_HERO.pos, CAM_DESK.pos, this.desk);
+    this.camTarget.lerpVectors(CAM_HERO.target, CAM_DESK.target, this.desk);
+    this.camera.lookAt(this.camTarget);
 
     // head follow — applied after the mixer so it adds on top of the animation
     const l = this.look;
@@ -123,6 +239,11 @@ export class AvatarStage {
 
     this.blink(dt);
     this.renderer.render(this.scene, this.camera);
+    if (this.mirror) {
+      const { canvas, ctx } = this.mirror;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(this.renderer.domElement, 0, 0);
+    }
   }
 
   blink(dt) {
@@ -141,6 +262,23 @@ export class AvatarStage {
     window.removeEventListener('resize', this._resize);
     this.renderer.dispose();
   }
+}
+
+/** Dark screen with teal "code" lines for the desk monitor. */
+function codeTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 144;
+  const x = c.getContext('2d');
+  x.fillStyle = '#041513'; x.fillRect(0, 0, 256, 144);
+  const widths = [120, 80, 150, 60, 110, 170, 90, 130, 70, 140];
+  widths.forEach((w, i) => {
+    x.fillStyle = i % 3 === 0 ? '#2de2c7' : i % 3 === 1 ? '#14b8a6' : '#7ff5e3';
+    x.globalAlpha = 0.55 + (i % 2) * 0.35;
+    x.fillRect(14 + (i % 4) * 10, 12 + i * 12.5, w, 5);
+  });
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }
 
 export function webglAvailable() {

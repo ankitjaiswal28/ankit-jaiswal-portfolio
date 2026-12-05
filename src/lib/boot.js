@@ -11,3 +11,10 @@ export function markLoaded(results) { resolveLoaded?.(results); }
 let lenisInstance = null;
 export const setLenis = (l) => { lenisInstance = l; };
 export const getLenis = () => lenisInstance;
+
+// The hero's AvatarStage (or null if the GLB/WebGL failed) — shared with the What I Do section.
+let resolveAvatar;
+export const avatarReady = typeof window === 'undefined'
+  ? new Promise(() => {})
+  : new Promise((r) => { resolveAvatar = r; });
+export const setAvatar = (stage) => resolveAvatar?.(stage);

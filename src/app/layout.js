@@ -3,6 +3,7 @@ import '@/styles/base.css';
 import '@/styles/sections/loader.css';
 import '@/styles/sections/hero.css';
 import '@/styles/sections/about.css';
+import '@/styles/sections/what.css';
 import content from '@/content.js';
 
 const { identity } = content;
