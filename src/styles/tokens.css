@@ -1,0 +1,36 @@
+@import '@fontsource/syne/600.css';
+@import '@fontsource/syne/700.css';
+@import '@fontsource/syne/800.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+:root {
+  /* colour */
+  --bg: #05080a;
+  --bg-2: #0a1014;
+  --surface: rgba(255, 255, 255, 0.035);
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #2de2c7;
+  --glow: #14b8a6;
+  --text: #f2f5f7;
+  --muted: #8a99a6;
+
+  /* type */
+  --font-display: 'Syne', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.92rem;
+  --fs-md: 1.05rem;
+  --fs-lg: clamp(1.25rem, 1rem + 1vw, 1.6rem);
+  --fs-xl: clamp(2rem, 1.2rem + 3.2vw, 3.6rem);
+  --fs-2xl: clamp(2.8rem, 1.4rem + 6vw, 6.4rem);
+
+  /* space */
+  --pad-x: clamp(1.25rem, 5vw, 6rem);
+  --section-y: clamp(5rem, 12vh, 9rem);
+  --radius: 14px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

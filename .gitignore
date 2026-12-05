@@ -1,0 +1,22 @@
+node_modules
+dist
+out
+.next
+test-results
+tests
+playwright-report
+.env
+docs
+CLAUDE.md
+START-HERE.md
+.vscode
+
+# Cloudflare Wrangler local cache (created by wrangler login/deploy)
+.wrangler
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Logs and OS files
+*.log
+Thumbs.db

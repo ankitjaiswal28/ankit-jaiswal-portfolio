@@ -1,0 +1,28 @@
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import '@/styles/sections/loader.css';
+import '@/styles/sections/hero.css';
+import content from '@/content.js';
+
+const { identity } = content;
+
+export const metadata = {
+  title: identity.pageTitle,
+  description: 'Ankit Jaiswal — Team Lead and Solution Architect building scalable, secure enterprise software: ECM/DMS platforms, AI document processing, SSO integrations.',
+  icons: { icon: '/favicon.svg' },
+  openGraph: {
+    title: identity.pageTitle,
+    description: identity.tagline,
+    type: 'website',
+  },
+};
+
+export const viewport = { themeColor: '#05080A', width: 'device-width', initialScale: 1 };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
