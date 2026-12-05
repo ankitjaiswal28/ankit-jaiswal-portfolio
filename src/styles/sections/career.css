@@ -1,0 +1,63 @@
+#career { max-width: 1440px; margin: 0 auto; }
+
+.career__heading { display: grid; gap: 0.6rem; margin-bottom: clamp(3rem, 8vh, 5rem); }
+.career__label {
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: var(--fs-xl); line-height: 1; letter-spacing: -0.01em;
+}
+.career__company {
+  font-family: var(--font-display); font-weight: 600; font-size: var(--fs-md);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+
+/* line column sits between the years and the text */
+.career__timeline {
+  --year-col: minmax(0, 0.9fr);
+  --gap: clamp(1.5rem, 4vw, 4.5rem);
+  position: relative;
+}
+.career__line {
+  position: absolute; top: 0; bottom: 0;
+  left: calc((100% - var(--gap) * 2) * 0.9 / 2.9 + var(--gap));
+  width: 2px; margin-left: -1px;
+  background: var(--line);
+}
+.career__fill {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--glow), var(--accent));
+  box-shadow: 0 0 14px rgba(45, 226, 199, 0.7);
+  transform-origin: top;
+}
+.career__dot {
+  position: absolute; left: 50%; top: 100%;
+  width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgba(45, 226, 199, 0.18), 0 0 26px 6px rgba(45, 226, 199, 0.65);
+}
+
+.career__list { list-style: none; display: grid; gap: clamp(3.5rem, 10vh, 6rem); padding: 1rem 0; }
+.career__item {
+  display: grid; grid-template-columns: var(--year-col) minmax(0, 2fr);
+  column-gap: calc(var(--gap) * 2);
+  align-items: start;
+}
+.career__year {
+  text-align: right;
+  font-family: var(--font-display); font-weight: 800; line-height: 0.95;
+  font-size: clamp(2.6rem, 1.2rem + 4.2vw, 5.8rem);
+  background: linear-gradient(180deg, var(--text), rgba(242, 245, 247, 0.35));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+/* "PRESENT" must fit the year column (~25.4vw wide, ~8.6em for the word) */
+.career__item:last-child .career__year { font-size: min(3.2rem, 2.85vw); }
+.career__body { max-width: 62ch; padding-top: 0.4rem; }
+.career__role { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); margin-bottom: 0.6rem; }
+.career__text { color: var(--muted); font-size: var(--fs-sm); }
+
+@media (max-width: 767px) {
+  .career__line { left: 7px; }
+  .career__list { gap: 3rem; padding-left: 2.2rem; }
+  .career__item { grid-template-columns: 1fr; row-gap: 0.6rem; }
+  .career__year { text-align: left; font-size: 2.6rem; }
+  .career__item:last-child .career__year { font-size: 2rem; }
+}

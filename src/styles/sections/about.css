@@ -22,7 +22,9 @@
   font-size: clamp(1.35rem, 0.9rem + 1.5vw, 2.4rem); line-height: 1.28; letter-spacing: -0.01em;
   max-width: 34ch;
 }
-.about__statement .line { display: block; overflow: hidden; padding-bottom: 0.06em; }
+/* padding keeps descenders out of the clip; the equal negative margin keeps the split text exactly as tall
+   as the plain text it reverts to, so nothing below shifts after the reveal */
+.about__statement .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .about__statement .line__inner { display: inline-block; }
 
 .about__how { display: grid; gap: 1.5rem; }

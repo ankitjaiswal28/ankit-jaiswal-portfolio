@@ -50,11 +50,15 @@ export default function What() {
 
         const st = ScrollTrigger.create({
           trigger: pin, pin: true, start: 'top top', end: '+=220%', scrub: 0.6, animation: tl,
+          refreshPriority: 1, // measure this pin first: it adds scroll distance above every later section
           onEnter: () => stage?.attach(canvas),
           onEnterBack: () => stage?.attach(canvas),
           onLeaveBack: backToHero,
           onUpdate: (self) => apply(self.progress),
         });
+        // This pin is created after the avatar is ready, i.e. after sections below may already have
+        // measured their triggers — re-measure everything now that the pin spacing exists.
+        ScrollTrigger.refresh();
         // loaded (or scroll-restored) inside or below the section
         if (st.progress > 0) { stage?.attach(canvas); apply(st.progress); }
 
