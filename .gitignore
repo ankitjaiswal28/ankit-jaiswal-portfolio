@@ -9,7 +9,7 @@ playwright-report
 docs
 CLAUDE.md
 START-HERE.md
-.vscode
+.vscode 
 
 # Cloudflare Wrangler local cache (created by wrangler login/deploy)
 .wrangler
