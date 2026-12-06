@@ -61,6 +61,7 @@ section:empty { padding: 0; }
 .rail a { width: 32px; height: 32px; padding: 5px; margin: -5px; color: var(--muted); transition: color 0.3s, translate 0.3s var(--ease-out); }
 .rail a:hover { color: var(--accent); translate: 0 -3px; }
 .rail svg { width: 100%; height: 100%; fill: currentColor; }
+.rail svg[fill="none"] { fill: none; }
 
 /* ---------- custom cursor ---------- */
 .cursor {

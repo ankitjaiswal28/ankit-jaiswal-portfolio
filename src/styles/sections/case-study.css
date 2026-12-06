@@ -21,15 +21,15 @@
 }
 .case__back:hover { color: var(--accent); }
 .case__num {
-  font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 6rem); line-height: 0.9;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 1.6rem + 2.6vw, 4rem); line-height: 0.9;
   color: transparent; -webkit-text-stroke: 1px var(--accent-a55);
 }
 .case__num span { font-size: 0.4em; -webkit-text-stroke-color: var(--text-dim); }
 .case h1 {
-  font-family: var(--font-display); font-weight: 700; line-height: 1.02; letter-spacing: -0.01em;
-  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 4.6rem); max-width: 18ch;
+  font-family: var(--font-display); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em;
+  font-size: clamp(1.8rem, 1.1rem + 2vw, 3rem); max-width: 24ch;
 }
-.case__short { color: var(--muted); font-size: var(--fs-lg); max-width: 46ch; }
+.case__short { color: var(--muted); font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.3rem); max-width: 52ch; }
 .case__badge {
   justify-self: start; display: inline-block;
   padding: 0.35rem 0.85rem; border-radius: 999px;

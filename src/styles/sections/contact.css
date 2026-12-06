@@ -7,8 +7,8 @@
 }
 .contact__heading {
   font-family: var(--font-display); font-weight: 700;
-  font-size: var(--fs-xl); line-height: 1.05; letter-spacing: -0.01em;
-  max-width: 20ch;
+  font-size: clamp(1.7rem, 1rem + 1.8vw, 2.6rem); line-height: 1.12; letter-spacing: -0.01em;
+  max-width: 28ch;
 }
 
 .contact__open { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin: 2rem 0 clamp(2.5rem, 7vh, 4rem); }
@@ -18,7 +18,7 @@
   display: inline-flex; align-items: center; gap: 0.5rem;
   padding: 0.45rem 0.95rem; border-radius: 999px;
   border: 1px solid var(--accent-a35); background: var(--accent-a06);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
 }
 .contact__badge::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%;
@@ -37,7 +37,7 @@
 .field label { font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .field input, .field textarea {
   width: 100%; padding: 0.85rem 1rem;
-  font: inherit; font-size: var(--fs-md); color: var(--text);
+  font: inherit; font-size: 1rem; color: var(--text); /* 16px: smaller makes iOS zoom on focus */
   background: var(--field-bg); border: 1px solid var(--line); border-radius: 10px;
   transition: border-color 0.25s, box-shadow 0.25s;
 }
@@ -72,7 +72,7 @@
 .contact__direct a {
   display: flex; align-items: center; gap: 1rem;
   padding: 1rem 0; border-bottom: 1px solid var(--line);
-  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg);
+  font-family: var(--font-display); font-weight: 600; font-size: var(--fs-md);
   transition: color 0.3s;
   overflow-wrap: anywhere;
 }

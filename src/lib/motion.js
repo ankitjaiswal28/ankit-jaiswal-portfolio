@@ -19,7 +19,22 @@ export function initMotion() {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
+  keepFocusAcrossRefresh();
   return { lenis };
+}
+
+// ScrollTrigger.refresh() briefly swaps pinned sections out of their pin-spacers, which blurs
+// whatever was focused inside them (e.g. a project card a keyboard user just tabbed to).
+function keepFocusAcrossRefresh() {
+  let kept = null;
+  ScrollTrigger.addEventListener('refreshInit', () => {
+    const el = document.activeElement;
+    kept = el && el !== document.body ? el : null;
+  });
+  ScrollTrigger.addEventListener('refresh', () => {
+    if (kept?.isConnected && document.activeElement !== kept) kept.focus({ preventScroll: true });
+    kept = null;
+  });
 }
 
 /** Wrap each character in <span class="char">, grouped in unbreakable <span class="word">. */

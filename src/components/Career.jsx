@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 import content from '@/content.js';
 import { loaderDone } from '@/lib/boot.js';
 
+const edu = content.education;
+
 export default function Career() {
   const ref = useRef(null);
 
@@ -15,7 +17,7 @@ export default function Career() {
       if (cancelled || reducedMotion()) return; // markup = final state: full line, all entries
       const root = ref.current;
       ctx = gsap.context(() => {
-        const list = root.querySelector('.career__list');
+        const list = root.querySelector('.career__timeline'); // career entries + the education card
         // The tip sits at 60% of the viewport height; line + dot are scrubbed to it.
         // clamp() keeps start/end within the page's scroll range, so the line always completes
         // even when little or nothing follows the section.
@@ -29,6 +31,11 @@ export default function Career() {
             scrollTrigger: { trigger: item, start: 'clamp(top 60%)', toggleActions: 'play none none reverse' },
           });
         });
+        // education: card slides in as the glowing tip reaches it, then the cap icon draws in
+        const edu = root.querySelector('.education');
+        gsap.timeline({ scrollTrigger: { trigger: edu, start: 'clamp(top 60%)', toggleActions: 'play none none reverse' } })
+          .from(edu, { opacity: 0, y: 50, duration: 0.8, ease: 'power3.out' })
+          .fromTo(edu.querySelectorAll('.education__cap path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, stagger: 0.15, ease: 'power2.out' }, 0.3);
         gsap.from(root.querySelector('.career__heading'), {
           opacity: 0, y: 40, duration: 0.9, ease: 'power3.out',
           scrollTrigger: { trigger: root, start: 'top 80%', once: true },
@@ -60,6 +67,21 @@ export default function Career() {
             </li>
           ))}
         </ol>
+        <div className="education">
+          <p className="education__years">{edu.years}</p>
+          <div className="education__card">
+            <svg className="education__cap" viewBox="0 0 24 24" aria-hidden="true">
+              <path pathLength="1" d="M2 9.5 12 4.5l10 5-10 5-10-5z" />
+              <path pathLength="1" d="M6 11.5v4.8c0 1.6 2.7 3.2 6 3.2s6-1.6 6-3.2v-4.8" />
+              <path pathLength="1" d="M22 9.5v5.5" />
+            </svg>
+            <div>
+              <p className="education__label">{content.labels.education}</p>
+              <h3>{edu.degree}</h3>
+              <p className="education__school">{edu.college} — {edu.university}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

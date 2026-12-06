@@ -44,7 +44,7 @@
 .project-card:hover::before, .project-card:focus-visible::before { opacity: 1; transform: scale(1.15); }
 
 .project-card__num {
-  font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 3vw, 5rem); line-height: 0.9;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 1.8rem + 2.2vw, 4rem); line-height: 0.9;
   color: transparent; -webkit-text-stroke: 1px var(--text-dim);
   transition: -webkit-text-stroke-color 0.4s;
 }
@@ -55,7 +55,7 @@
   border: 1px solid var(--accent-a45); color: var(--accent);
   font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.04em;
 }
-.project-card h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1.2; }
+.project-card h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 0.95rem + 0.55vw, 1.4rem); line-height: 1.25; }
 .project-card__short { color: var(--muted); font-size: var(--fs-sm); }
 .project-card__chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
 .project-card__chips li {

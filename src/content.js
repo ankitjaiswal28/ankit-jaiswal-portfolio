@@ -18,7 +18,7 @@ const content = {
   },
 
   // Section headings (spec §2–3).
-  labels: { why: 'Why work with me', howIWork: 'How I work', whatIDo: 'What I Do', career: 'Career', industries: 'Industries',
+  labels: { why: 'Why work with me', howIWork: 'How I work', whatIDo: 'What I Do', career: 'Career', education: 'Education', industries: 'Industries',
     projects: 'Projects', scroll: 'Scroll',
     notFound: { code: '404', heading: 'This page could not be found.', home: 'Back to home' }, viewCase: 'View case study', backToWork: 'Back to work',
     case: {
@@ -62,6 +62,15 @@ const content = {
   ],
 
   company: 'Hridayam Soft Solutions Pvt. Ltd.',
+
+  // Spec §3 Education — no CGPA/HSC/SSC; branch only once Ankit confirms it.
+  education: {
+    degree: 'Bachelor of Engineering (B.E.)',
+    years: '2014 – 2018',
+    college: 'Lokmanya Tilak College of Engineering, Navi Mumbai',
+    university: 'University of Mumbai',
+  },
+
   career: [
     {
       year: '2019',
@@ -377,6 +386,18 @@ const content = {
       { name: 'DevOps & Infrastructure', items: ['Git', 'Apache', 'Nginx', 'Linux', 'Windows Server', 'ELK Stack'] },
       { name: 'Development Tools', items: ['Postman', 'GitHub', 'Visual Studio Code'] },
     ],
+  },
+
+  // Spec §3 Download Resume. Replace public/resume/Ankit_Jaiswal_Resume.pdf to update (keep the name).
+  resume: {
+    heading: 'Want the full picture?',
+    sub: 'My resume — 7+ years of enterprise software, in two pages.',
+    href: '/resume/Ankit_Jaiswal_Resume.pdf',
+    fileName: 'Ankit_Jaiswal_Resume.pdf',
+    meta: 'PDF · 2 pages · Updated Dec 2026',
+    download: 'Download Resume (PDF)',
+    view: 'View online',
+    railLabel: 'Download resume (PDF)',
   },
 
   contact: {
