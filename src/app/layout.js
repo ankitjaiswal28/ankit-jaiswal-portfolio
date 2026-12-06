@@ -11,6 +11,7 @@ import '@/styles/sections/stack.css';
 import '@/styles/sections/contact.css';
 import '@/styles/sections/case-study.css';
 import '@/styles/sections/case-anims.css';
+import '@/styles/sections/notfound.css';
 import content from '@/content.js';
 
 const { identity } = content;

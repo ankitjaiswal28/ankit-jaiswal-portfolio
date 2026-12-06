@@ -35,6 +35,8 @@ export class AvatarStage {
     this.scene.add(this.rig);
     this.desk = 0;
     this.deskTarget = 0;
+    this.chair = 0;
+    this.chairTarget = 0;
     this.mirror = null;
 
     this.scene.add(new THREE.HemisphereLight(0xeeeef2, 0x09090b, 1.15));
@@ -105,8 +107,11 @@ export class AvatarStage {
     a.time = THREE.MathUtils.clamp(t01, 0, 1) * (d - 1e-3);
   }
 
-  /** 0..1 — how far the desk, chair and monitor have risen in. */
+  /** 0..1 — how far the desk and monitor have slid in (and the camera moved to desk framing). */
   setDesk(a) { this.deskTarget = THREE.MathUtils.clamp(a, 0, 1); }
+
+  /** 0..1 — chair opacity; it appears behind him before he sits. */
+  setChair(a) { this.chairTarget = THREE.MathUtils.clamp(a, 0, 1); }
 
   /** Draw frames into another (2D) canvas instead of the hero canvas — one renderer for both sections. */
   attach(canvas) { this.mirror = { canvas, ctx: canvas.getContext('2d') }; this.resize(); }
@@ -122,11 +127,15 @@ export class AvatarStage {
     const dark = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.55, metalness: 0.35, transparent: true });
     const edge = new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true });
     this.deskMaterials = [dark, edge];
+    const chairDark = dark.clone();
+    const chairEdge = edge.clone();
+    this.chairMaterials = [chairDark, chairEdge];
     const box = (w, h, d, x, y, z, parent = front) => {
       const geo = new THREE.BoxGeometry(w, h, d);
-      const m = new THREE.Mesh(geo, dark);
+      const chair = parent !== front;
+      const m = new THREE.Mesh(geo, chair ? chairDark : dark);
       m.position.set(x, y, z);
-      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edge));
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), chair ? chairEdge : edge));
       parent.add(m);
       return m;
     };
@@ -209,16 +218,22 @@ export class AvatarStage {
     const ease = (rate) => 1 - Math.exp(-rate * raw);
 
     this.rig.rotation.y = THREE.MathUtils.lerp(this.rig.rotation.y, this.scrollPose * TURN, ease(7.5));
-    if (this.model) this.model.position.z = TYPING_Z * (this.actions.typing?.getEffectiveWeight() ?? 0);
+    // A clip that has never played still reports weight 1, so only count typing while it is actually running.
+    const typing = this.actions.typing;
+    if (this.model) this.model.position.z = TYPING_Z * (typing?.isRunning() ? typing.getEffectiveWeight() : 0);
 
     // desk rises in, camera eases from hero framing to desk framing
     this.desk += (this.deskTarget - this.desk) * ease(7.5);
     if (Math.abs(this.deskTarget - this.desk) < 0.002) this.desk = this.deskTarget;
+    this.chair += (this.chairTarget - this.chair) * ease(7.5);
+    if (Math.abs(this.chairTarget - this.chair) < 0.002) this.chair = this.chairTarget;
     if (this.deskGroup) {
-      const d = this.desk * this.desk; // ease-in: furniture stays faint until he is mostly seated
-      this.deskGroup.visible = d > 0.005;
-      this.deskGroup.position.y = (d - 1) * 0.15;
+      const d = this.desk * this.desk; // ease-in: desk stays faint until he is mostly seated
+      this.deskGroup.visible = d > 0.005 || this.chair > 0.005;
+      this.deskFront.visible = d > 0.005;
+      this.deskFront.position.y = (d - 1) * 0.15;
       this.deskFront.position.z = (1 - d) * 0.6;
+      for (const m of this.chairMaterials) m.opacity = this.chair;
       for (const m of this.deskMaterials) m.opacity = d;
       this.screenLight.intensity = d * 2.5;
     }

@@ -29,6 +29,11 @@ export default function Hero() {
       <div className="hero__left">
         <p className="hero__hello">{id.greeting}</p>
         <h1 className="hero__name">{id.name}</h1>
+        <ul className="hero__facts">
+          <li>{id.experience}</li>
+          <li>{content.company}</li>
+          <li>{id.location}</li>
+        </ul>
       </div>
       <div className="hero__right">
         <p className="hero__title" aria-label={id.title}>
@@ -37,9 +42,16 @@ export default function Hero() {
         <p className="hero__rotate" aria-live="polite">
           {id.rotating.map((r, i) => <span key={r} className={i === 0 ? 'is-active' : ''}>{r}</span>)}
         </p>
+        <div className="hero__open">
+          <p className="hero__open-label">{content.labels.contact.openTo}</p>
+          <ul>{content.contact.openTo.map((r) => <li key={r}>{r}</li>)}</ul>
+        </div>
       </div>
       <p className="hero__tagline">{id.tagline}</p>
-      <a className="hero__scroll" href="#about" aria-label="Scroll to About"><span /></a>
+      <a className="hero__scroll" href="#about" aria-label="Scroll to About">
+        <span className="hero__scroll-text" aria-hidden="true">{content.labels.scroll}</span>
+        <span className="hero__mouse" aria-hidden="true"><span /></span>
+      </a>
     </section>
   );
 }

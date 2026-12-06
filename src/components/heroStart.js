@@ -45,7 +45,9 @@ function introMotion(root) {
     .from(root.querySelector('.hero__stage'), { opacity: 0, y: 60, duration: 1.4 })
     .from(root.querySelector('.hero__hello'), { opacity: 0, y: 20, duration: 0.8 }, 0.2)
     .from(nameChars, { yPercent: 110, opacity: 0, stagger: 0.035, duration: 1 }, 0.3)
+    .from(root.querySelectorAll('.hero__facts li'), { opacity: 0, x: -24, stagger: 0.08, duration: 0.8 }, 0.7)
     .from(root.querySelectorAll('.hero__title, .hero__rotate'), { opacity: 0, x: 40, stagger: 0.12, duration: 1 }, 0.5)
+    .from(root.querySelectorAll('.hero__open-label, .hero__open li'), { opacity: 0, y: 12, stagger: 0.06, duration: 0.7 }, 0.8)
     .from(root.querySelector('.hero__tagline'), { opacity: 0, y: 20, duration: 0.9 }, 0.8)
     .from(root.querySelector('.hero__scroll'), { opacity: 0, duration: 0.6 }, 1.1);
 }

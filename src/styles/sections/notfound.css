@@ -1,0 +1,17 @@
+.notfound {
+  min-height: 100svh; padding: var(--section-y) var(--pad-x);
+  display: grid; place-content: center; justify-items: center; gap: 2rem; text-align: center;
+}
+.notfound h1 { display: grid; gap: 0.8rem; font-family: var(--font-display); }
+.notfound__code {
+  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-2xl); line-height: 1;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.notfound__text { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); color: var(--text); }
+.notfound__home {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.4rem; border-radius: 999px;
+  border: 1px solid var(--accent-a45); color: var(--accent); font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+.notfound__home:hover, .notfound__home:focus-visible { background: var(--accent); color: var(--bg); }

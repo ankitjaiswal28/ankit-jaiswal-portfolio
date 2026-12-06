@@ -37,32 +37,44 @@ export default function What() {
           const ph = whatPhase(p);
           stage.setScrollPose(ph.turn);
           stage.setDesk(ph.desk);
+          stage.setChair(ph.chair);
           if (ph.typing) stage.play('typing', { fade: 0.35 });
           else stage.scrub('sit', ph.sit);
         };
-        const backToHero = () => {
+        const standUp = () => {
           if (!stage) return;
-          stage.detach();
           stage.setScrollPose(0);
           stage.setDesk(0);
+          stage.setChair(0);
           stage.play('idle', { fade: 0.5 });
         };
+        const backToHero = () => { standUp(); stage?.detach(); };
+
+        // He is drawn into this section's stage as soon as it starts scrolling in (standing, idle),
+        // so the stage is never empty and he doesn't pop in when the pin starts.
+        const entry = ScrollTrigger.create({
+          trigger: pin, start: 'top bottom', end: 'top top',
+          onEnter: () => stage?.attach(canvas),
+          onEnterBack: () => stage?.attach(canvas),
+          onLeaveBack: backToHero,
+        });
 
         const st = ScrollTrigger.create({
           trigger: pin, pin: true, start: 'top top', end: '+=220%', scrub: 0.6, animation: tl,
           refreshPriority: 1, // measure this pin first: it adds scroll distance above every later section
           onEnter: () => stage?.attach(canvas),
           onEnterBack: () => stage?.attach(canvas),
-          onLeaveBack: backToHero,
+          onLeaveBack: standUp,
           onUpdate: (self) => apply(self.progress),
         });
         // This pin is created after the avatar is ready, i.e. after sections below may already have
         // measured their triggers — re-measure everything now that the pin spacing exists.
         ScrollTrigger.refresh();
         // loaded (or scroll-restored) inside or below the section
-        if (st.progress > 0) { stage?.attach(canvas); apply(st.progress); }
+        if (entry.isActive || st.progress > 0) stage?.attach(canvas);
+        if (st.progress > 0) apply(st.progress);
 
-        return () => { root.classList.remove('is-live'); backToHero(); };
+        return () => { entry.kill(); root.classList.remove('is-live'); backToHero(); };
       });
     });
     return () => { cancelled = true; mm?.revert(); };
