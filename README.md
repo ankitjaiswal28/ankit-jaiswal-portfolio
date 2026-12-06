@@ -27,7 +27,7 @@ All visible text lives in **`src/content.js`** — sections render from it, so m
 | Name, titles, rotating roles, tagline, experience, location, links | `identity` |
 | "Why work with me" statement · "How I work" cards · counters | `why` · `howIWork` · `stats` |
 | What I Do cards | `whatIDo` |
-| Career timeline · Education card | `career` · `education` |
+| Career timeline · Education section | `career` · `education` |
 | Industries | `industries` |
 | Projects and their case-study pages (`/projects/<id>/`) | `projects` |
 | Tech stack balls (16) and chip groups | `stack.balls` · `stack.groups` |

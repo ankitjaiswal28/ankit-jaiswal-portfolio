@@ -1,0 +1,48 @@
+/* Education — its own section after Career: heading + one wide card (cap · degree/school · years). */
+#education { max-width: 1440px; margin: 0 auto; }
+
+.education__heading {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+  font-size: var(--fs-xl); line-height: 1; letter-spacing: -0.01em;
+  margin-bottom: clamp(2rem, 6vh, 3.5rem);
+}
+
+.education__card {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.4rem, 3.5vw, 3rem);
+  border: 1px solid var(--accent-a22); border-radius: calc(var(--radius) * 1.4);
+  background:
+    radial-gradient(60% 120% at 100% 50%, var(--accent-a08), transparent 70%),
+    var(--surface);
+  transition: border-color 0.3s;
+}
+.education__card:hover { border-color: var(--accent-a45); }
+
+.education__cap {
+  flex: none; width: 72px; height: 72px; padding: 16px; border-radius: 18px;
+  background: var(--accent-a08); border: 1px solid var(--accent-a16); color: var(--accent);
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.education__cap path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+.education__body h3 {
+  font-family: var(--font-display); font-weight: 700; line-height: 1.2;
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); margin-bottom: 0.5rem;
+}
+.education__college { color: var(--text-soft); font-size: var(--fs-md); }
+.education__university { color: var(--muted); font-size: var(--fs-sm); margin-top: 0.15rem; }
+
+.education__years {
+  font-family: var(--font-display); font-weight: 700; line-height: 1; white-space: nowrap;
+  font-size: clamp(1.8rem, 1rem + 2.4vw, 3.4rem);
+  background: linear-gradient(180deg, var(--text), var(--muted));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+@media (max-width: 767px) {
+  .education__card { grid-template-columns: 1fr; row-gap: 1.1rem; }
+  .education__cap { width: 56px; height: 56px; padding: 12px; border-radius: 14px; }
+  .education__years { font-size: 1.6rem; }
+}

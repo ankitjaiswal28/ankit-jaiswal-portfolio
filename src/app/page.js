@@ -4,6 +4,7 @@ import Hero from '@/components/Hero.jsx';
 import About from '@/components/About.jsx';
 import What from '@/components/What.jsx';
 import Career from '@/components/Career.jsx';
+import Education from '@/components/Education.jsx';
 import Industries from '@/components/Industries.jsx';
 import Projects from '@/components/Projects.jsx';
 import Resume from '@/components/Resume.jsx';
@@ -21,6 +22,7 @@ export default function Home() {
         <About />
         <What />
         <Career />
+        <Education />
         <Industries />
         <Projects />
         <Resume />

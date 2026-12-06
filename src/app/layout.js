@@ -5,6 +5,7 @@ import '@/styles/sections/hero.css';
 import '@/styles/sections/about.css';
 import '@/styles/sections/what.css';
 import '@/styles/sections/career.css';
+import '@/styles/sections/education.css';
 import '@/styles/sections/industries.css';
 import '@/styles/sections/projects.css';
 import '@/styles/sections/stack.css';

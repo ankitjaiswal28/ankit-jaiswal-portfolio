@@ -54,38 +54,7 @@
 .career__role { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; margin-bottom: 0.6rem; }
 .career__text { color: var(--muted); font-size: var(--fs-sm); }
 
-/* education: continues the timeline under the last career entry */
-.education {
-  display: grid; grid-template-columns: var(--year-col) minmax(0, 2fr);
-  column-gap: calc(var(--gap) * 2); align-items: center;
-  margin-top: clamp(3.5rem, 10vh, 6rem); padding-bottom: 1rem;
-}
-.education__years {
-  text-align: right;
-  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); color: var(--muted);
-}
-.education__card {
-  display: flex; align-items: center; gap: 1.2rem; max-width: 62ch;
-  padding: 1.3rem 1.5rem; border-radius: var(--radius);
-  border: 1px solid var(--accent-a22); background: var(--accent-a04);
-}
-.education__cap {
-  flex: none; width: 48px; height: 48px; padding: 10px; border-radius: 12px;
-  background: var(--accent-a08); color: var(--accent);
-  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-}
-.education__cap path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.education__label {
-  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xs);
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem;
-}
-.education h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1.2; }
-.education__school { color: var(--muted); font-size: var(--fs-sm); margin-top: 0.2rem; }
-
 @media (max-width: 767px) {
-  .education { grid-template-columns: 1fr; row-gap: 0.6rem; padding-left: 2.2rem; margin-top: 3rem; }
-  .education__years { text-align: left; }
-  .education__card { align-items: flex-start; padding: 1.1rem 1.1rem; }
   .career__line { left: 7px; }
   .career__list { gap: 3rem; padding-left: 2.2rem; }
   .career__item { grid-template-columns: 1fr; row-gap: 0.6rem; }
