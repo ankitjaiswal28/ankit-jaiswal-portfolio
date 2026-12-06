@@ -75,7 +75,8 @@
   .stack__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .stack__stage.is-live { aspect-ratio: 1 / 1; max-height: 24rem; }
+  /* full row width on phones; a fixed height instead of a square so wide phones are not half empty */
+  .stack__stage.is-live { aspect-ratio: auto; width: 100%; height: clamp(20rem, 85vw, 26rem); max-height: none; }
   .stack__groups { grid-template-columns: 1fr; }
   .stack__hint { display: none; }
 }
