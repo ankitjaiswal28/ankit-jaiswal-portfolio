@@ -28,7 +28,7 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: '#09090B', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#0C0A09', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (

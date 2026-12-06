@@ -6,31 +6,31 @@
 
 :root {
   /* ---------- colour: primitives (RGB channels, for alpha via rgb(var(--x-rgb) / a)) ---------- */
-  --accent-rgb: 96 165 250;     /* blue-400 #60a5fa — AA on dark for text */
-  --glow-rgb: 59 130 246;       /* blue-500 #3b82f6 */
-  --bg-rgb: 9 9 11;             /* zinc-950 #09090b */
-  --text-rgb: 250 250 250;      /* zinc-50 #fafafa */
+  --accent-rgb: 251 191 36;     /* amber-400 #fbbf24 — AAA on stone-950 for text */
+  --glow-rgb: 245 158 11;       /* amber-500 #f59e0b */
+  --bg-rgb: 12 10 9;            /* stone-950 #0c0a09 */
+  --text-rgb: 250 250 249;      /* stone-50 #fafaf9 */
   --white-rgb: 255 255 255;
 
   /* ---------- colour: semantic ---------- */
-  --bg: rgb(var(--bg-rgb));                 /* #09090b page */
-  --bg-2: #111113;                          /* secondary panels */
-  --panel: #18181b;                         /* solid panels inside illustrations (window, card, vault) */
-  --panel-raised: #1f1f23;                  /* raised solid surface (logo discs, phone screen) */
-  --panel-accent: #13213a;                  /* solid blue-tinted surface (gateway hub) */
+  --bg: rgb(var(--bg-rgb));                 /* #0c0a09 page */
+  --bg-2: #141210;                          /* secondary panels */
+  --panel: #1c1917;                         /* solid panels inside illustrations (window, card, vault) */
+  --panel-raised: #26211e;                  /* raised solid surface (logo discs, phone screen) */
+  --panel-accent: #2a1e0b;                  /* solid amber-tinted surface (gateway hub) */
   --surface-faint: rgb(var(--white-rgb) / 0.02);
   --surface: rgb(var(--white-rgb) / 0.035); /* card / panel fill */
   --surface-strong: rgb(var(--white-rgb) / 0.06);
   --line: rgb(var(--white-rgb) / 0.09);     /* 1px borders */
-  --accent: rgb(var(--accent-rgb));         /* #60a5fa */
-  --accent-light: #93c5fd;                  /* gradient highlight */
-  --accent-deep: #1e3a8a;                   /* dark blue gradient stops */
-  --accent-deeper: #0b1530;
-  --glow: rgb(var(--glow-rgb));             /* #3b82f6 */
-  --text: rgb(var(--text-rgb));             /* #fafafa */
-  --text-soft: #d4d4d8;                     /* body copy inside illustrations */
+  --accent: rgb(var(--accent-rgb));         /* #fbbf24 */
+  --accent-light: #fcd34d;                  /* gradient highlight */
+  --accent-deep: #78350f;                   /* dark amber gradient stops */
+  --accent-deeper: #1f1406;
+  --glow: rgb(var(--glow-rgb));             /* #f59e0b */
+  --text: rgb(var(--text-rgb));             /* #fafaf9 */
+  --text-soft: #d6d3d1;                     /* body copy inside illustrations */
   --text-dim: rgb(var(--text-rgb) / 0.3);   /* dashed strokes, faint outlines */
-  --muted: #a1a1aa;
+  --muted: #a8a29e;
   --field-bg: rgb(var(--bg-rgb) / 0.6);     /* inputs, inset bars */
   --danger: #f87171;                        /* invalid border */
   --danger-text: #fca5a5;                   /* error message */

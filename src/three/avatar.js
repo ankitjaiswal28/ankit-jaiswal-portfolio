@@ -39,12 +39,12 @@ export class AvatarStage {
     this.chairTarget = 0;
     this.mirror = null;
 
-    this.scene.add(new THREE.HemisphereLight(0xeeeef2, 0x09090b, 1.15));
+    this.scene.add(new THREE.HemisphereLight(0xf5f1ea, 0x0c0a09, 1.15));
     const key = new THREE.DirectionalLight(0xffffff, 1.6);
     key.position.set(2, 3, 3);
-    const rim = new THREE.DirectionalLight(0x60a5fa, 3.2);
+    const rim = new THREE.DirectionalLight(0xf59e0b, 2.2);
     rim.position.set(-2.5, 2.2, -2.5);
-    const rim2 = new THREE.DirectionalLight(0x3b82f6, 1.6);
+    const rim2 = new THREE.DirectionalLight(0xd97706, 1.3);
     rim2.position.set(2.5, 1.5, -2);
     this.scene.add(key, rim, rim2);
 
@@ -124,8 +124,8 @@ export class AvatarStage {
     const front = new THREE.Group();
     g.add(front);
     this.deskFront = front;
-    const dark = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.55, metalness: 0.35, transparent: true });
-    const edge = new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.55, metalness: 0.35, transparent: true });
+    const edge = new THREE.LineBasicMaterial({ color: 0xfbbf24, transparent: true });
     this.deskMaterials = [dark, edge];
     const chairDark = dark.clone();
     const chairEdge = edge.clone();
@@ -159,7 +159,7 @@ export class AvatarStage {
     box(0.5, 0.025, 0.06, 0, 0.02, -0.5, g);
     box(0.06, 0.025, 0.5, 0, 0.02, -0.5, g);
     // screen glow on face and hands
-    this.screenLight = new THREE.PointLight(0x60a5fa, 0, 2.2);
+    this.screenLight = new THREE.PointLight(0xfbbf24, 0, 2.2);
     this.screenLight.position.set(0, 1.05, 0.3);
     front.add(this.screenLight);
     g.visible = false;
@@ -279,15 +279,15 @@ export class AvatarStage {
   }
 }
 
-/** Dark screen with blue "code" lines for the desk monitor. */
+/** Dark screen with amber "code" lines for the desk monitor. */
 function codeTexture() {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 144;
   const x = c.getContext('2d');
-  x.fillStyle = '#0b1220'; x.fillRect(0, 0, 256, 144);
+  x.fillStyle = '#1a1308'; x.fillRect(0, 0, 256, 144);
   const widths = [120, 80, 150, 60, 110, 170, 90, 130, 70, 140];
   widths.forEach((w, i) => {
-    x.fillStyle = i % 3 === 0 ? '#60a5fa' : i % 3 === 1 ? '#3b82f6' : '#93c5fd';
+    x.fillStyle = i % 3 === 0 ? '#fbbf24' : i % 3 === 1 ? '#f59e0b' : '#fcd34d';
     x.globalAlpha = 0.55 + (i % 2) * 0.35;
     x.fillRect(14 + (i % 4) * 10, 12 + i * 12.5, w, 5);
   });

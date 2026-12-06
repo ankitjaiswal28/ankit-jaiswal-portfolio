@@ -6,9 +6,9 @@ const CLUSTER = 5.6; // half-size of the view the camera frames (the cluster set
 const PULL = 7; // spring toward the centre
 const POINTER_R = 1.7;
 const WALL = 260; // stiffness of the soft edge walls
-const LOGO = '#fafafa';
-const LABEL = '#a1a1aa';
-const BALL = '#18181b';
+const LOGO = '#fafaf9';
+const LABEL = '#a8a29e';
+const BALL = '#1c1917';
 
 /**
  * Equirectangular texture: the sphere's +z side (facing the camera) is u = 0.25, so the logo and
@@ -66,7 +66,7 @@ export class BallsStage {
     const key = new THREE.DirectionalLight(0xffffff, 1.6);
     key.position.set(-6, 10, 12);
     this.scene.add(key);
-    const rim = new THREE.DirectionalLight(0x60a5fa, 2.2);
+    const rim = new THREE.DirectionalLight(0xfbbf24, 2.2);
     rim.position.set(8, -6, -6);
     this.scene.add(rim);
 
