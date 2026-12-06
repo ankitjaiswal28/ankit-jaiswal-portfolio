@@ -6,11 +6,11 @@
   padding: 0 var(--pad-x); margin-bottom: clamp(1.8rem, 5vh, 3rem);
 }
 .projects__heading {
-  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
   font-size: var(--fs-xl); line-height: 1; letter-spacing: -0.01em;
 }
 .projects__count {
-  font-family: var(--font-display); font-weight: 800; font-size: var(--fs-xl); line-height: 1;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xl); line-height: 1;
   color: transparent; -webkit-text-stroke: 1px var(--accent-a55);
 }
 
@@ -44,7 +44,7 @@
 .project-card:hover::before, .project-card:focus-visible::before { opacity: 1; transform: scale(1.15); }
 
 .project-card__num {
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 2rem + 3vw, 5rem); line-height: 0.9;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 3vw, 5rem); line-height: 0.9;
   color: transparent; -webkit-text-stroke: 1px var(--text-dim);
   transition: -webkit-text-stroke-color 0.4s;
 }

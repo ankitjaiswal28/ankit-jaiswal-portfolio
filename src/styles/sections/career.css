@@ -2,7 +2,7 @@
 
 .career__heading { display: grid; gap: 0.6rem; margin-bottom: clamp(3rem, 8vh, 5rem); }
 .career__label {
-  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
   font-size: var(--fs-xl); line-height: 1; letter-spacing: -0.01em;
 }
 .career__company {
@@ -43,7 +43,7 @@
 }
 .career__year {
   text-align: right;
-  font-family: var(--font-display); font-weight: 800; line-height: 0.95;
+  font-family: var(--font-display); font-weight: 700; line-height: 0.95;
   font-size: clamp(2.6rem, 1.2rem + 4.2vw, 5.8rem);
   background: linear-gradient(180deg, var(--text), var(--text-dim));
   -webkit-background-clip: text; background-clip: text; color: transparent;

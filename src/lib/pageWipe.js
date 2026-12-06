@@ -1,4 +1,4 @@
-// Card → case-study transition. A teal panel grows from the clicked card to fill the screen,
+// Card → case-study transition. An accent panel grows from the clicked card to fill the screen,
 // then the browser loads the case-study page, which starts covered and wipes the panel away (CSS).
 
 /** Leave via a wipe that starts from `fromEl`'s rectangle. Falls back to a plain navigation. */

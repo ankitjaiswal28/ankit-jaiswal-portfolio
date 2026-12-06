@@ -7,7 +7,7 @@
 .what__stage { display: none; }
 
 .what__heading {
-  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
   font-size: var(--fs-xl); line-height: 1; letter-spacing: -0.01em;
   margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
 }

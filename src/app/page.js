@@ -6,7 +6,6 @@ import What from '@/components/What.jsx';
 import Career from '@/components/Career.jsx';
 import Industries from '@/components/Industries.jsx';
 import Projects from '@/components/Projects.jsx';
-import Stack from '@/components/Stack.jsx';
 import Contact from '@/components/Contact.jsx';
 import Footer from '@/components/Footer.jsx';
 import SmoothScroll from '@/components/SmoothScroll.jsx';
@@ -23,7 +22,6 @@ export default function Home() {
         <Career />
         <Industries />
         <Projects />
-        <Stack />
         <Contact />
       </main>
       <Footer />

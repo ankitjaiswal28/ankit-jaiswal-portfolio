@@ -6,9 +6,9 @@ const CLUSTER = 5.6; // half-size of the view the camera frames (the cluster set
 const PULL = 7; // spring toward the centre
 const POINTER_R = 1.7;
 const WALL = 260; // stiffness of the soft edge walls
-const LOGO = '#e9f1f3';
-const LABEL = '#8a99a6';
-const BALL = '#0f191d';
+const LOGO = '#fafafa';
+const LABEL = '#a1a1aa';
+const BALL = '#18181b';
 
 /**
  * Equirectangular texture: the sphere's +z side (facing the camera) is u = 0.25, so the logo and
@@ -34,7 +34,7 @@ function ballTexture({ name, path }) {
     g.fillText(name, cx, 162);
   } else {
     g.fillStyle = LOGO;
-    g.font = '700 24px Syne, "Segoe UI", sans-serif';
+    g.font = '700 24px "Space Grotesk", "Segoe UI", sans-serif';
     g.fillText(name, cx, 128);
   }
   const t = new THREE.CanvasTexture(c);
@@ -66,7 +66,7 @@ export class BallsStage {
     const key = new THREE.DirectionalLight(0xffffff, 1.6);
     key.position.set(-6, 10, 12);
     this.scene.add(key);
-    const rim = new THREE.DirectionalLight(0x2de2c7, 2.2);
+    const rim = new THREE.DirectionalLight(0x60a5fa, 2.2);
     rim.position.set(8, -6, -6);
     this.scene.add(rim);
 

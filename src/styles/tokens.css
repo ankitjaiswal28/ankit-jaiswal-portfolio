@@ -1,42 +1,42 @@
-@import '@fontsource/syne/600.css';
-@import '@fontsource/syne/700.css';
-@import '@fontsource/syne/800.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
 @import '@fontsource/inter/600.css';
 
 :root {
   /* ---------- colour: primitives (RGB channels, for alpha via rgb(var(--x-rgb) / a)) ---------- */
-  --accent-rgb: 45 226 199;
-  --glow-rgb: 20 184 166;
-  --bg-rgb: 5 8 10;
-  --text-rgb: 242 245 247;
+  --accent-rgb: 96 165 250;     /* blue-400 #60a5fa — AA on dark for text */
+  --glow-rgb: 59 130 246;       /* blue-500 #3b82f6 */
+  --bg-rgb: 9 9 11;             /* zinc-950 #09090b */
+  --text-rgb: 250 250 250;      /* zinc-50 #fafafa */
   --white-rgb: 255 255 255;
 
   /* ---------- colour: semantic ---------- */
-  --bg: rgb(var(--bg-rgb));                 /* #05080a page */
-  --bg-2: #0a1014;                          /* secondary panels */
-  --panel: #0b1418;                         /* solid panels inside illustrations (window, card, vault) */
-  --panel-raised: #0f191d;                  /* raised solid surface (logo discs, phone screen) */
-  --panel-accent: #0f2a2a;                  /* solid teal-tinted surface (gateway hub) */
+  --bg: rgb(var(--bg-rgb));                 /* #09090b page */
+  --bg-2: #111113;                          /* secondary panels */
+  --panel: #18181b;                         /* solid panels inside illustrations (window, card, vault) */
+  --panel-raised: #1f1f23;                  /* raised solid surface (logo discs, phone screen) */
+  --panel-accent: #13213a;                  /* solid blue-tinted surface (gateway hub) */
   --surface-faint: rgb(var(--white-rgb) / 0.02);
   --surface: rgb(var(--white-rgb) / 0.035); /* card / panel fill */
   --surface-strong: rgb(var(--white-rgb) / 0.06);
   --line: rgb(var(--white-rgb) / 0.09);     /* 1px borders */
-  --accent: rgb(var(--accent-rgb));         /* #2de2c7 */
-  --accent-light: #7ff5e3;                  /* gradient highlight */
-  --accent-deep: #0f3d38;                   /* dark teal gradient stops */
-  --accent-deeper: #071a18;
-  --glow: rgb(var(--glow-rgb));             /* #14b8a6 */
-  --text: rgb(var(--text-rgb));             /* #f2f5f7 */
-  --text-soft: #c9d3da;                     /* body copy inside illustrations */
+  --accent: rgb(var(--accent-rgb));         /* #60a5fa */
+  --accent-light: #93c5fd;                  /* gradient highlight */
+  --accent-deep: #1e3a8a;                   /* dark blue gradient stops */
+  --accent-deeper: #0b1530;
+  --glow: rgb(var(--glow-rgb));             /* #3b82f6 */
+  --text: rgb(var(--text-rgb));             /* #fafafa */
+  --text-soft: #d4d4d8;                     /* body copy inside illustrations */
   --text-dim: rgb(var(--text-rgb) / 0.3);   /* dashed strokes, faint outlines */
-  --muted: #8a99a6;
+  --muted: #a1a1aa;
   --field-bg: rgb(var(--bg-rgb) / 0.6);     /* inputs, inset bars */
-  --danger: #ff7a7a;                        /* invalid border */
-  --danger-text: #ff9a9a;                   /* error message */
+  --danger: #f87171;                        /* invalid border */
+  --danger-text: #fca5a5;                   /* error message */
 
-  /* accent alpha scale — the only teal opacities allowed (see docs/design.md §2.1) */
+  /* accent alpha scale — the only accent opacities allowed (see docs/design.md §2.1) */
   --accent-a04: rgb(var(--accent-rgb) / 0.04);
   --accent-a06: rgb(var(--accent-rgb) / 0.06);
   --accent-a08: rgb(var(--accent-rgb) / 0.08);
@@ -50,10 +50,10 @@
   --accent-a85: rgb(var(--accent-rgb) / 0.85);
 
   /* type */
-  --font-display: 'Syne', 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
   --font-body: 'Inter', 'Segoe UI', sans-serif;
-  --fs-xs: 0.78rem;
-  --fs-sm: 0.92rem;
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.95rem;
   --fs-md: 1.05rem;
   --fs-lg: clamp(1.25rem, 1rem + 1vw, 1.6rem);
   --fs-xl: clamp(2rem, 1.2rem + 3.2vw, 3.6rem);

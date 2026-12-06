@@ -1,10 +1,4 @@
-#stack { max-width: 1440px; margin: 0 auto; }
-
-.stack__heading {
-  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
-  font-size: var(--fs-xl); line-height: 1; letter-spacing: -0.01em;
-  margin-bottom: clamp(2rem, 6vh, 3.5rem);
-}
+/* Tech stack — rendered inside About (StackBalls beside the statement, StackList below it). */
 
 /* ---------- ball pit ---------- */
 .stack__stage {
@@ -16,38 +10,35 @@
   padding: clamp(1.5rem, 4vw, 3rem);
 }
 .stack__canvas { display: none; }
-.stack__stage.is-live { height: clamp(26rem, 64vh, 40rem); padding: 0; }
+.stack__stage.is-live { aspect-ratio: 1 / 1; max-height: 34rem; padding: 0; }
 .stack__stage.is-live .stack__canvas {
   display: block; position: absolute; inset: 0; width: 100%; height: 100%;
   cursor: grab; touch-action: pan-y;
 }
 .stack__stage.is-live .stack__canvas:active { cursor: grabbing; }
-.stack__hint {
-  position: absolute; left: 1.4rem; bottom: 1.1rem; pointer-events: none;
-  font-size: var(--fs-xs); color: var(--muted); letter-spacing: 0.04em;
-}
+.stack__hint { margin-top: 0.7rem; font-size: var(--fs-xs); color: var(--muted); letter-spacing: 0.02em; }
 
 /* static logo grid: reduced motion / no WebGL (and the accessible list behind the canvas) */
 .stack__logos {
   list-style: none;
-  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 1.6rem 1rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(4.3rem, 1fr)); gap: 1rem 0.4rem;
 }
 .stack__logos li { display: grid; justify-items: center; gap: 0.6rem; text-align: center; }
 .stack__logos svg, .stack__logo-text {
   display: grid; place-items: center;
-  width: 4.6rem; height: 4.6rem; padding: 1.25rem; border-radius: 50%;
+  width: 3.3rem; height: 3.3rem; padding: 0.85rem; border-radius: 50%;
   border: 1px solid var(--line);
   background: radial-gradient(circle at 35% 30%, var(--surface-strong), var(--panel-raised) 70%);
   fill: var(--text);
 }
 .stack__logo-text { padding: 0; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; }
-.stack__logo-name { font-size: var(--fs-xs); color: var(--muted); }
+.stack__logo-name { font-size: 0.75rem; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; }
 .stack__stage.is-live .stack__logos {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
 /* ---------- filters + chip groups ---------- */
-.stack__filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: clamp(2rem, 5vh, 3rem) 0 1.6rem; }
+.stack__filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.4rem; }
 .stack__filter {
   padding: 0.55rem 1.05rem; border-radius: 999px;
   border: 1px solid var(--line); background: var(--surface);
@@ -81,13 +72,10 @@
 @keyframes stack-group-in { from { opacity: 0; transform: translateY(14px); } }
 
 @media (max-width: 1199px) {
-  .stack__logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stack__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
-  .stack__stage.is-live { height: 26rem; }
-  .stack__logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stack__logos svg, .stack__logo-text { width: 3.8rem; height: 3.8rem; padding: 1rem; }
+  .stack__stage.is-live { aspect-ratio: 1 / 1; max-height: 24rem; }
   .stack__groups { grid-template-columns: 1fr; }
   .stack__hint { display: none; }
 }

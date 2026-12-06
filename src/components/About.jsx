@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 import content from '@/content.js';
 import { loaderDone } from '@/lib/boot.js';
 import { formatCounter } from '@/lib/counter.js';
+import StackBalls from './StackBalls.jsx';
+import StackList from './StackList.jsx';
 
 export default function About() {
   const ref = useRef(null);
@@ -23,6 +25,16 @@ export default function About() {
           yPercent: 110, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09,
           scrollTrigger: { trigger: statement, start: 'top 80%', once: true },
           onComplete: split.revert,
+        });
+
+        // Tech stack: ball pit fades up beside the statement, filters + groups stagger in below.
+        gsap.from(root.querySelector('.stack__stage'), {
+          opacity: 0, scale: 0.94, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: root.querySelector('.about__intro'), start: 'top 75%', once: true },
+        });
+        gsap.from(root.querySelectorAll('.stack__filter, .stack__group'), {
+          opacity: 0, y: 24, duration: 0.6, ease: 'power2.out', stagger: 0.03, clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: root.querySelector('.about__stack'), start: 'top 82%', once: true },
         });
 
         gsap.from(root.querySelectorAll('.about__card'), {
@@ -52,6 +64,12 @@ export default function About() {
       <div className="about__intro">
         <h2 className="about__heading">{content.labels.why}</h2>
         <p className="about__statement">{content.why}</p>
+        <StackBalls className="about__balls" />
+      </div>
+
+      <div className="about__stack">
+        <h2 className="about__subheading">{content.labels.stack.heading}</h2>
+        <StackList />
       </div>
 
       <div className="about__how">

@@ -5,22 +5,32 @@
   margin: 0 auto;
 }
 
+/* intro row: label + tech-stack balls on the left, statement on the right (stacked on small screens:
+   label → statement → balls) */
 .about__intro {
   display: grid;
-  grid-template-columns: minmax(180px, 0.32fr) 1fr;
-  gap: clamp(1.5rem, 4vw, 5rem);
+  grid-template-columns: minmax(300px, 0.42fr) minmax(0, 1fr);
+  grid-template-areas: 'head stmt' 'balls stmt';
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.5rem, 4vw, 5rem); row-gap: 1.4rem;
   align-items: start;
 }
+.about__heading { grid-area: head; }
+.about__statement { grid-area: stmt; }
+.about__balls { grid-area: balls; }
+.about__stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+#about > * { min-width: 0; } /* the nowrap filter row must not widen the section */
 .about__heading, .about__subheading {
   font-family: var(--font-display); font-weight: 700;
   font-size: var(--fs-sm); letter-spacing: 0.16em; text-transform: uppercase;
   color: var(--accent);
 }
 .about__heading { padding-top: 0.6em; }
+/* long-form statement: body face, ~62 characters a line, 1.55 leading (ui-ux-pro-max readability rules) */
 .about__statement {
-  font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(1.35rem, 0.9rem + 1.5vw, 2.4rem); line-height: 1.28; letter-spacing: -0.01em;
-  max-width: 34ch;
+  font-family: var(--font-body); font-weight: 500;
+  font-size: clamp(1.15rem, 0.95rem + 0.75vw, 1.6rem); line-height: 1.55; letter-spacing: -0.005em;
+  max-width: 62ch; color: var(--text);
 }
 /* padding keeps descenders out of the clip; the equal negative margin keeps the split text exactly as tall
    as the plain text it reverts to, so nothing below shifts after the reveal */
@@ -59,7 +69,7 @@
 .about__stat { padding: 2rem 1rem 0 0; display: grid; gap: 0.3rem; }
 .about__stat + .about__stat { padding-left: 1.5rem; border-left: 1px solid var(--line); }
 .about__num {
-  font-family: var(--font-display); font-weight: 800; line-height: 1;
+  font-family: var(--font-display); font-weight: 700; line-height: 1;
   font-size: clamp(2.8rem, 1.6rem + 4vw, 5.5rem);
   background: linear-gradient(180deg, var(--text), var(--accent));
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -82,4 +92,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .about__card:hover { translate: none; }
+}
+
+@media (max-width: 999px) {
+  .about__intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'stmt' 'balls'; grid-template-rows: auto; }
 }
