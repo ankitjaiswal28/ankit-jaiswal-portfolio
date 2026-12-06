@@ -43,7 +43,7 @@ export default function Projects() {
         const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: pin, pin: true, start: 'top top', end: () => `+=${dist()}`,
+            trigger: pin, pin: true, anticipatePin: 1, start: 'top top', end: () => `+=${dist()}`,
             scrub: 0.6, invalidateOnRefresh: true,
           },
         });

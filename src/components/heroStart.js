@@ -32,10 +32,22 @@ export async function startHero(avatarBuffer, root) {
     fallback.hidden = false;
   }
   setAvatar(stage);
+  if (stage) renderOnlyWhenVisible(stage);
 
   introMotion(root);
   rotateTitles(root);
   return stage;
+}
+
+/** Stop the render loop while neither the hero nor What I Do (where the avatar is drawn) is on screen. */
+function renderOnlyWhenVisible(stage) {
+  const sections = ['hero', 'what'].map((id) => document.getElementById(id)).filter(Boolean);
+  const visible = new Set();
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+    if (visible.size) stage.start(); else stage.stop();
+  }, { rootMargin: '200px 0px' });
+  sections.forEach((s) => io.observe(s));
 }
 
 function introMotion(root) {

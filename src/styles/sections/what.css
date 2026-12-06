@@ -1,4 +1,4 @@
-#what { padding: 0; }
+#what { padding: 0; overflow-x: clip; } /* cards wait 160px to the right before sliding in */
 
 .what__pin {
   padding: var(--section-y) var(--pad-x);
