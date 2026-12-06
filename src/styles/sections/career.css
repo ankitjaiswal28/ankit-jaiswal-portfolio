@@ -45,13 +45,13 @@
   text-align: right;
   font-family: var(--font-display); font-weight: 700; line-height: 0.95;
   font-size: clamp(2.6rem, 1.2rem + 4.2vw, 5.8rem);
-  background: linear-gradient(180deg, var(--text), var(--text-dim));
+  background: linear-gradient(180deg, var(--text), var(--muted));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 /* "PRESENT" must fit the year column (~25.4vw wide, ~8.6em for the word) */
 .career__item:last-child .career__year { font-size: min(3.2rem, 2.85vw); }
 .career__body { max-width: 62ch; padding-top: 0.4rem; }
-.career__role { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); margin-bottom: 0.6rem; }
+.career__role { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; margin-bottom: 0.6rem; }
 .career__text { color: var(--muted); font-size: var(--fs-sm); }
 
 /* education: continues the timeline under the last career entry */

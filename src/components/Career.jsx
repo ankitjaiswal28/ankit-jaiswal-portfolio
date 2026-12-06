@@ -28,12 +28,13 @@ export default function Career() {
         root.querySelectorAll('.career__item').forEach((item) => {
           gsap.from(item, {
             opacity: 0, y: 50, duration: 0.8, ease: 'power3.out',
-            scrollTrigger: { trigger: item, start: 'clamp(top 60%)', toggleActions: 'play none none reverse' },
+            // reveal as it comes up from the bottom of the screen; the line's tip still tracks 60 %
+            scrollTrigger: { trigger: item, start: 'clamp(top 88%)', toggleActions: 'play none none reverse' },
           });
         });
-        // education: card slides in as the glowing tip reaches it, then the cap icon draws in
+        // education: card slides in from the bottom like the entries, then the cap icon draws in
         const edu = root.querySelector('.education');
-        gsap.timeline({ scrollTrigger: { trigger: edu, start: 'clamp(top 60%)', toggleActions: 'play none none reverse' } })
+        gsap.timeline({ scrollTrigger: { trigger: edu, start: 'clamp(top 88%)', toggleActions: 'play none none reverse' } })
           .from(edu, { opacity: 0, y: 50, duration: 0.8, ease: 'power3.out' })
           .fromTo(edu.querySelectorAll('.education__cap path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, stagger: 0.15, ease: 'power2.out' }, 0.3);
         gsap.from(root.querySelector('.career__heading'), {

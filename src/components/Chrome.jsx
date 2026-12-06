@@ -20,6 +20,16 @@ export default function Chrome({ home = true }) {
   const base = home ? '' : '/';
   const { name, email, github, linkedin } = content.identity;
   const cursorRef = useRef(null);
+  const navRef = useRef(null);
+
+  // solid backdrop once the page is scrolled, so the bar never sits on top of section text
+  useEffect(() => {
+    const nav = navRef.current;
+    const update = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   useEffect(() => {
     const el = cursorRef.current;
@@ -51,7 +61,7 @@ export default function Chrome({ home = true }) {
 
   return (
     <>
-      <header className="nav">
+      <header className="nav" ref={navRef}>
         <a className="nav__logo" href={home ? '#hero' : '/'}>{name}</a>
         <a className="nav__email" href={`mailto:${email}`}>{email}</a>
         <nav className="nav__links" aria-label="Primary">
