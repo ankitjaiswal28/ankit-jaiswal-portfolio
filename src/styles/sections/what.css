@@ -25,7 +25,7 @@
   background: var(--surface);
   transition: border-color 0.4s, background 0.4s;
 }
-.what__card.is-open { border-color: rgba(45, 226, 199, 0.4); background: rgba(45, 226, 199, 0.04); }
+.what__card.is-open { border-color: var(--accent-a45); background: var(--accent-a04); }
 .what__index {
   grid-row: 1; padding-top: 0.45rem;
   font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xs); letter-spacing: 0.1em; color: var(--accent);
@@ -68,7 +68,7 @@
 #what.is-live .what__stage { display: block; position: relative; height: 100%; }
 #what.is-live .what__stage::before {
   content: ''; position: absolute; inset: 15% 10% 5%; z-index: -1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(45, 226, 199, 0.16), transparent 65%);
+  background: radial-gradient(circle, var(--accent-a16), transparent 65%);
   filter: blur(20px);
 }
 .what__canvas { width: 100%; height: 100%; }
@@ -76,4 +76,8 @@
 
 @media (max-width: 767px) {
   .what__cards { grid-template-columns: 1fr; }
+}
+
+@media (pointer: coarse) {
+  .what__card button { min-height: 44px; }
 }

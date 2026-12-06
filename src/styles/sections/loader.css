@@ -1,7 +1,7 @@
 #loader {
   position: fixed; inset: 0; z-index: 300;
   display: grid; place-items: center; overflow: hidden;
-  background: #e8ebec; color: #05080a;
+  background: var(--text); color: var(--bg);
 }
 #loader[hidden] { display: none; }
 
@@ -30,7 +30,7 @@
   position: relative; z-index: 2;
   display: flex; align-items: center; gap: 1.6rem;
   padding: 1rem 1.9rem; border-radius: 999px;
-  background: #05080a; color: var(--text);
+  background: var(--bg); color: var(--text);
   font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.12em;
   box-shadow: -6px -4px 0 0 var(--accent), 0 20px 50px rgba(0, 0, 0, 0.35);
 }

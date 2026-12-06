@@ -26,7 +26,7 @@
 }
 .industry::after {
   content: ''; position: absolute; left: 1.6rem; top: 1.7rem; width: 3.2rem; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(45, 226, 199, 0.45), transparent 70%);
+  background: radial-gradient(circle, var(--accent-a45), transparent 70%);
   filter: blur(14px); opacity: 0; transition: opacity 0.45s; pointer-events: none;
 }
 .industry__icon {
@@ -48,11 +48,11 @@
 }
 .industry p { grid-column: 1 / -1; margin-top: 0.6rem; color: var(--muted); font-size: var(--fs-sm); max-width: 44ch; }
 
-.industry:hover { border-color: rgba(45, 226, 199, 0.45); background: rgba(45, 226, 199, 0.04); translate: 0 -4px; }
+.industry:hover { border-color: var(--accent-a45); background: var(--accent-a04); translate: 0 -4px; }
 .industry:hover::after { opacity: 1; }
 .industry:hover .industry__icon {
-  color: var(--accent); border-color: rgba(45, 226, 199, 0.6);
-  filter: drop-shadow(0 0 8px rgba(45, 226, 199, 0.85));
+  color: var(--accent); border-color: var(--accent-a55);
+  filter: drop-shadow(0 0 8px var(--accent-a85));
 }
 .industry:hover .industry__index { color: var(--accent); }
 

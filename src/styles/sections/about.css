@@ -42,10 +42,10 @@
 }
 .about__card::before {
   content: ''; position: absolute; inset: auto -30% -60% auto; width: 80%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(45, 226, 199, 0.18), transparent 65%);
+  background: radial-gradient(circle, var(--accent-a16), transparent 65%);
   opacity: 0; transition: opacity 0.4s;
 }
-.about__card:hover { border-color: rgba(45, 226, 199, 0.45); translate: 0 -4px; }
+.about__card:hover { border-color: var(--accent-a45); translate: 0 -4px; }
 .about__card:hover::before { opacity: 1; }
 .about__index { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-xs); color: var(--accent); letter-spacing: 0.1em; }
 .about__card h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); margin: 0.9rem 0 0.6rem; }
@@ -78,4 +78,8 @@
   .about__stat, .about__stat + .about__stat { padding: 1.6rem 0.75rem 1.4rem; border-left: 0; }
   .about__stat:nth-child(even) { border-left: 1px solid var(--line); }
   .about__stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__card:hover { translate: none; }
 }

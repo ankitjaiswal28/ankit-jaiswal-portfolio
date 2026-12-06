@@ -17,7 +17,7 @@
 .contact__badge {
   display: inline-flex; align-items: center; gap: 0.5rem;
   padding: 0.45rem 0.95rem; border-radius: 999px;
-  border: 1px solid rgba(45, 226, 199, 0.35); background: rgba(45, 226, 199, 0.06);
+  border: 1px solid var(--accent-a35); background: var(--accent-a06);
   font-size: var(--fs-sm);
 }
 .contact__badge::before {
@@ -38,15 +38,15 @@
 .field input, .field textarea {
   width: 100%; padding: 0.85rem 1rem;
   font: inherit; font-size: var(--fs-md); color: var(--text);
-  background: rgba(5, 8, 10, 0.6); border: 1px solid var(--line); border-radius: 10px;
+  background: var(--field-bg); border: 1px solid var(--line); border-radius: 10px;
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 .field textarea { resize: vertical; min-height: 8.5rem; }
 .field input:focus, .field textarea:focus {
-  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45, 226, 199, 0.16);
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-a16);
 }
-.field.is-invalid input, .field.is-invalid textarea { border-color: #ff7a7a; }
-.field__error { font-size: var(--fs-xs); color: #ff9a9a; }
+.field.is-invalid input, .field.is-invalid textarea { border-color: var(--danger); }
+.field__error { font-size: var(--fs-xs); color: var(--danger-text); }
 
 .contact__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
@@ -57,7 +57,7 @@
   transition: box-shadow 0.35s, opacity 0.3s;
 }
 .contact__send span { transition: translate 0.35s var(--ease-out); }
-.contact__send:hover { box-shadow: 0 0 28px rgba(45, 226, 199, 0.45); }
+.contact__send:hover { box-shadow: 0 0 28px var(--accent-a45); }
 .contact__send:hover span { translate: 4px 0; }
 .contact__send:disabled { opacity: 0.6; cursor: progress; }
 
