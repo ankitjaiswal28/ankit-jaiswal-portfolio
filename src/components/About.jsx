@@ -88,8 +88,10 @@ export default function About() {
       <ul className="about__stats">
         {content.stats.map((s) => (
           <li key={s.label} className="about__stat">
-            <span className="about__num">{s.value}{s.suffix}</span>
-            <span className="about__stat-label">{s.label}</span>
+            {/* the number animates from 0, so screen readers get the final figure from the hidden copy */}
+            <span className="about__num" aria-hidden="true">{s.value}{s.suffix}</span>
+            <span className="sr-only">{s.value}{s.suffix} {s.label}</span>
+            <span className="about__stat-label" aria-hidden="true">{s.label}</span>
           </li>
         ))}
       </ul>

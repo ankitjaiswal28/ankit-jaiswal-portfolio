@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import content from '@/content.js';
 import { gsap, coarsePointer, reducedMotion } from '@/lib/motion.js';
 import { getLenis } from '@/lib/boot.js';
@@ -21,6 +21,34 @@ export default function Chrome({ home = true }) {
   const { name, email, github, linkedin } = content.identity;
   const cursorRef = useRef(null);
   const navRef = useRef(null);
+  const railRef = useRef(null);
+  const toggleRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // phone-width menu: Escape closes it and hands focus back to the toggle
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const lenis = getLenis();
+    lenis?.stop(); // keep the page still behind the open menu
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('keydown', onKey); lenis?.start(); };
+  }, [menuOpen]);
+
+  // the social rail steps aside while the Projects cards slide past it on desktop
+  useEffect(() => {
+    const projects = home ? document.getElementById('projects') : null;
+    if (!projects || !railRef.current) return undefined;
+    const io = new IntersectionObserver(([entry]) => {
+      railRef.current?.classList.toggle('is-away', entry.isIntersecting);
+    }, { rootMargin: '-20% 0px -20% 0px' });
+    io.observe(projects);
+    return () => io.disconnect();
+  }, [home]);
 
   // solid backdrop once the page is scrolled, so the bar never sits on top of section text
   useEffect(() => {
@@ -61,14 +89,44 @@ export default function Chrome({ home = true }) {
 
   return (
     <>
-      <header className="nav" ref={navRef}>
+      <header className={`nav${menuOpen ? ' is-open' : ''}`} ref={navRef}>
         <a className="nav__logo" href={home ? '#hero' : '/'}>{name}</a>
         <a className="nav__email" href={`mailto:${email}`}>{email}</a>
         <nav className="nav__links" aria-label="Primary">
           <a href={`${base}#about`}>About</a><a href={`${base}#projects`}>Work</a><a href={`${base}#contact`}>Contact</a>
         </nav>
+        <button
+          ref={toggleRef}
+          type="button"
+          className="nav__toggle"
+          aria-expanded={menuOpen}
+          aria-controls="nav-menu"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+          <span className="nav__toggle-bar" aria-hidden="true" />
+          <span className="nav__toggle-bar" aria-hidden="true" />
+        </button>
       </header>
-      <aside className="rail" aria-label="Social links">
+      {/* phone-width menu (the inline links and the social rail are hidden below 768px) */}
+      <div id="nav-menu" className="nav__menu" hidden={!menuOpen} onClick={(e) => {
+        if (!e.target.closest('a')) return;
+        getLenis()?.start(); // before the anchor handler below asks Lenis to scroll
+        setMenuOpen(false);
+      }}>
+        <nav aria-label="Mobile">
+          <a href={`${base}#about`}>About</a>
+          <a href={`${base}#projects`}>Work</a>
+          <a href={`${base}#contact`}>Contact</a>
+        </nav>
+        <ul className="nav__menu-social">
+          <li><a href={github} target="_blank" rel="noopener">{Icon.github}<span>GitHub</span></a></li>
+          <li><a href={linkedin} target="_blank" rel="noopener">{Icon.linkedin}<span>LinkedIn</span></a></li>
+          <li><a href={`mailto:${email}`}>{Icon.mail}<span>{email}</span></a></li>
+          <li><a href={content.resume.href} download={content.resume.fileName}>{Icon.resume}<span>{content.resume.railLabel}</span></a></li>
+        </ul>
+      </div>
+      <aside className="rail" ref={railRef} aria-label="Social links">
         <a href={github} target="_blank" rel="noopener" aria-label="GitHub">{Icon.github}</a>
         <a href={linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">{Icon.linkedin}</a>
         <a href={`mailto:${email}`} aria-label="Email">{Icon.mail}</a>

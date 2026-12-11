@@ -45,7 +45,7 @@ section:empty { padding: 0; }
 }
 .nav.is-scrolled {
   padding-block: 0.85rem;
-  background-color: rgb(var(--bg-rgb) / 0.92);
+  background-color: rgb(var(--bg-rgb) / 0.97);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom-color: var(--line);
 }
@@ -70,6 +70,12 @@ section:empty { padding: 0; }
 .rail a:hover { color: var(--accent); translate: 0 -3px; }
 .rail svg { width: 100%; height: 100%; fill: currentColor; }
 .rail svg[fill="none"] { fill: none; }
+.rail { transition: opacity 0.35s, visibility 0.35s; }
+.rail.is-away { opacity: 0; visibility: hidden; }
+
+/* ---------- phone-width menu ---------- */
+.nav__toggle { display: none; }
+.nav__menu { display: none; }
 
 /* ---------- custom cursor ---------- */
 .cursor {
@@ -85,6 +91,38 @@ section:empty { padding: 0; }
 @media (max-width: 767px) {
   .nav__email, .nav__links { display: none; }
   .rail { display: none; }
+
+  .nav__toggle {
+    display: inline-grid; place-content: center; gap: 6px;
+    width: 44px; height: 44px; margin-right: -10px;
+  }
+  .nav__toggle-bar {
+    display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--text);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .nav.is-open .nav__toggle-bar:first-of-type { transform: translateY(4px) rotate(45deg); }
+  .nav.is-open .nav__toggle-bar:last-of-type { transform: translateY(-4px) rotate(-45deg); }
+  .nav.is-open { background-color: var(--bg); border-bottom-color: var(--line); }
+
+  .nav__menu:not([hidden]) {
+    display: flex; flex-direction: column; gap: 2rem;
+    position: fixed; inset: 0; z-index: 49;
+    padding: 6.5rem var(--pad-x) 2.5rem;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+  .nav__menu nav { display: grid; gap: 0.4rem; }
+  .nav__menu nav a {
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+    font-size: var(--fs-xl); line-height: 1.2; padding-block: 0.3rem;
+  }
+  .nav__menu-social { list-style: none; display: grid; gap: 0.2rem; margin-top: auto; }
+  .nav__menu-social a {
+    display: flex; align-items: center; gap: 0.8rem; min-height: 44px; color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+  .nav__menu-social svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+  .nav__menu-social svg[fill="none"] { fill: none; }
 }
 
 /* touch screens: every control is at least 44px tall (docs/design.md §7) */

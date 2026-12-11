@@ -23,7 +23,7 @@ export default function Hero() {
       <div className="hero__stage">
         <canvas className="hero__canvas" aria-label={`3D avatar of ${id.name}`} role="img" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="hero__fallback" src="/img/avatar-fallback.png" alt={`Portrait of ${id.name}`} hidden />
+        <img className="hero__fallback" src="/img/avatar-fallback.png" alt={`3D avatar of ${id.name}`} hidden />
         <div className="hero__halo" aria-hidden="true" />
       </div>
       <div className="hero__left">

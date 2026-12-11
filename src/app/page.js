@@ -20,11 +20,11 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Projects />
         <What />
         <Career />
         <Education />
         <Industries />
-        <Projects />
         <Resume />
         <Contact />
       </main>

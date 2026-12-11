@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import content from '@/content.js';
 import { getProject, neighbors } from '@/lib/projects.js';
+import { OG_IMAGE } from '@/lib/site.js';
 import Chrome from '@/components/Chrome.jsx';
 import CaseStudy from '@/components/CaseStudy.jsx';
 
@@ -15,10 +16,15 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const p = getProject(id);
   if (!p) return {};
+  const title = `${p.title} — ${content.identity.name}`;
+  const path = `/projects/${p.id}/`;
+  // openGraph here replaces the layout's block entirely, so the share image is repeated.
   return {
-    title: `${p.title} — ${content.identity.name}`,
+    title,
     description: p.short,
-    openGraph: { title: `${p.title} — ${content.identity.name}`, description: p.short, type: 'article' },
+    alternates: { canonical: path },
+    openGraph: { title, description: p.short, type: 'article', url: path, images: [OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title, description: p.short, images: [OG_IMAGE.url] },
   };
 }
 

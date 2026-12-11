@@ -15,17 +15,29 @@ import '@/styles/sections/case-study.css';
 import '@/styles/sections/case-anims.css';
 import '@/styles/sections/notfound.css';
 import content from '@/content.js';
+import { SITE_URL, OG_IMAGE } from '@/lib/site.js';
 
 const { identity } = content;
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: identity.pageTitle,
   description: 'Ankit Jaiswal — Team Lead and Solution Architect building scalable, secure enterprise software: ECM/DMS platforms, AI document processing, SSO integrations.',
   icons: { icon: '/favicon.svg' },
+  alternates: { canonical: '/' },
   openGraph: {
     title: identity.pageTitle,
     description: identity.tagline,
     type: 'website',
+    url: '/',
+    siteName: identity.name,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: identity.pageTitle,
+    description: identity.tagline,
+    images: [OG_IMAGE.url],
   },
 };
 
