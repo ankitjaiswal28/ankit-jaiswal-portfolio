@@ -60,12 +60,12 @@
 
 /* desktop pinned scene: avatar left, cards right */
 #what.is-live .what__pin {
-  height: 100vh; max-width: none;
+  min-height: 100vh; max-width: none;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 5rem);
   align-items: center;
   padding-top: 5.5rem; padding-bottom: 2rem;
 }
-#what.is-live .what__stage { display: block; position: relative; height: 100%; }
+#what.is-live .what__stage { display: block; position: relative; height: clamp(420px, calc(100vh - 7.5rem), 760px); }
 #what.is-live .what__stage::before {
   content: ''; position: absolute; inset: 15% 10% 5%; z-index: -1; border-radius: 50%;
   background: radial-gradient(circle, var(--accent-a16), transparent 65%);
@@ -76,6 +76,13 @@
 
 @media (max-width: 767px) {
   .what__cards { grid-template-columns: 1fr; }
+}
+
+@media (max-height: 760px) {
+  #what.is-live .what__heading { margin-bottom: 1rem; }
+  #what.is-live .what__cards { gap: 0.6rem; }
+  #what.is-live .what__card { padding: 0.85rem 1.2rem; }
+  #what.is-live .what__card button { font-size: var(--fs-md); }
 }
 
 @media (pointer: coarse) {

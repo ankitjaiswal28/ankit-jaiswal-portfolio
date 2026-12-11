@@ -48,8 +48,11 @@
   background: linear-gradient(180deg, var(--text), var(--muted));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-/* "PRESENT" must fit the year column (~25.4vw wide, ~8.6em for the word) */
-.career__item:last-child .career__year { font-size: min(3.2rem, 2.85vw); }
+.career__to {
+  display: block; margin-top: 0.5rem;
+  font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+}
 .career__body { max-width: 62ch; padding-top: 0.4rem; }
 .career__role { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1.25; margin-bottom: 0.6rem; }
 .career__text { color: var(--muted); font-size: var(--fs-sm); }
@@ -58,6 +61,4 @@
   .career__line { left: 7px; }
   .career__list { gap: 3rem; padding-left: 2.2rem; }
   .career__item { grid-template-columns: 1fr; row-gap: 0.6rem; }
-  .career__year { text-align: left; font-size: 2.6rem; }
-  .career__item:last-child .career__year { font-size: 2rem; }
-}
+  .career__year { text-align: left; font-size: 2.6rem; }}

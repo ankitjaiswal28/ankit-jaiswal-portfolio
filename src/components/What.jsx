@@ -78,7 +78,7 @@ export default function What() {
         });
         // "Reached" = the section fills most of the screen.
         const arrive = ScrollTrigger.create({
-          trigger: root, start: 'top 35%',
+          trigger: root, start: 'top 70%',
           onEnter: playIn,
           onLeaveBack: playOut,
         });

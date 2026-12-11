@@ -53,7 +53,7 @@ export default function Career() {
         <ol className="career__list">
           {content.career.map((c) => (
             <li key={c.year} className="career__item">
-              <p className="career__year">{c.year}</p>
+              <p className="career__year">{yearParts(c.year)}</p>
               <div className="career__body">
                 <h3 className="career__role">{c.role}</h3>
                 <p className="career__text">{c.text}</p>
@@ -64,4 +64,10 @@ export default function Career() {
       </div>
     </section>
   );
+}
+
+function yearParts(year) {
+  const [from, to] = year.split(/\s*[–-]\s*/);
+  if (!to) return year;
+  return <>{from}<span className="career__to">– {to}</span></>;
 }
