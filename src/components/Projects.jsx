@@ -45,7 +45,7 @@ export default function Projects() {
           scrollTrigger: {
             trigger: pin, pin: true, anticipatePin: 1, start: 'top top', end: () => `+=${dist()}`,
             scrub: 0.6, invalidateOnRefresh: true,
-            // this pin now sits above What I Do (refreshPriority 1), so it must be measured before it
+            // measure this long pin first: it adds scroll distance above every later section
             refreshPriority: 2,
           },
         });
