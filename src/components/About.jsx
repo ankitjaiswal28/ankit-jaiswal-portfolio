@@ -48,7 +48,8 @@ export default function About() {
         const state = { p: 0 };
         gsap.to(state, {
           p: 1, duration: 1.6, ease: 'power2.out',
-          scrollTrigger: { trigger: root.querySelector('.about__stats'), start: 'top 85%', once: true },
+          // start the moment the numbers come on screen, so nobody sees a row of zeros waiting
+          scrollTrigger: { trigger: root.querySelector('.about__stats'), start: 'top bottom', once: true },
           onUpdate: () => nums.forEach((n, i) => {
             const s = content.stats[i];
             n.textContent = formatCounter(s.value, state.p, s.suffix);

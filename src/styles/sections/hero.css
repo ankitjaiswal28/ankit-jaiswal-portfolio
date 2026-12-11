@@ -30,7 +30,7 @@
 .hero__hello { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); color: var(--accent); }
 .hero__name {
   font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(2.4rem, 1rem + 4vw, 6rem); line-height: 0.92; letter-spacing: -0.015em;
+  font-size: clamp(2.2rem, 0.9rem + 3vw, 4.6rem); line-height: 0.92; letter-spacing: -0.015em;
 }
 .hero__facts {
   list-style: none; margin-top: clamp(1.2rem, 3vh, 2rem);
@@ -47,12 +47,12 @@
 .hero__title span { display: block; }
 .hero__title {
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(1.1rem, 0.7rem + 1.1vw, 1.8rem); line-height: 1.15;
+  font-size: clamp(1rem, 0.7rem + 0.8vw, 1.5rem); line-height: 1.15;
 }
 .hero__rotate {
   position: relative; height: 1.4em; margin-top: 0.4rem; clip-path: inset(0 -100vw 0 -100vw);
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(1.15rem, 0.5rem + 1.15vw, 1.9rem);
+  font-size: clamp(1rem, 0.6rem + 0.9vw, 1.6rem);
 }
 .hero__rotate span {
   position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0;

@@ -28,13 +28,8 @@ const content = {
     },
     stack: { heading: 'Tech stack', all: 'All', hint: 'Move your cursor through the logos — click to scatter them.' },
     contact: {
-      eyebrow: 'Contact', openTo: 'Open to', or: 'Or reach me directly',
-      name: 'Name', email: 'Email', message: 'Message', send: 'Send message', sending: 'Sending…',
-      errors: { name: 'Please enter your name.', email: 'Please enter a valid email address.', message: 'Please write a short message.' },
-      sent: 'Thanks — your message has been sent.',
-      failed: "Your message couldn't be sent from here.",
-      direct: 'Email me directly',
-      subject: 'Portfolio enquiry',
+      eyebrow: 'Contact', openTo: 'Open to',
+      email: 'Email', linkedin: 'LinkedIn', github: 'GitHub', location: 'Based in',
     },
   },
 

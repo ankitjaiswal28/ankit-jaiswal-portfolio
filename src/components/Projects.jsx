@@ -43,9 +43,11 @@ export default function Projects() {
         const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: pin, pin: true, anticipatePin: 1, start: 'top top', end: () => `+=${dist()}`,
+            trigger: pin, pin: true, start: 'top top', end: () => `+=${dist()}`,
             scrub: 0.6, invalidateOnRefresh: true,
-            // measure this long pin first: it adds scroll distance above every later section
+            // measure this long pin first: it adds scroll distance above every later section.
+            // No anticipatePin: with smooth scrolling it pinned too early on the way back up,
+            // so What I Do (and his avatar) slid over the cards.
             refreshPriority: 2,
           },
         });

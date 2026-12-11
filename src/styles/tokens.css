@@ -51,12 +51,12 @@
   /* type */
   --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
   --font-body: 'Inter', 'Segoe UI', sans-serif;
-  --fs-xs: 0.8rem;
-  --fs-sm: 0.95rem;
-  --fs-md: 1.05rem;
-  --fs-lg: clamp(1.25rem, 1rem + 1vw, 1.6rem);
-  --fs-xl: clamp(2rem, 1.2rem + 3.2vw, 3.6rem);
-  --fs-2xl: clamp(2.8rem, 1.4rem + 6vw, 6.4rem);
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: clamp(1.1rem, 0.95rem + 0.5vw, 1.35rem);
+  --fs-xl: clamp(1.75rem, 1.1rem + 2vw, 2.8rem);
+  --fs-2xl: clamp(2.4rem, 1.2rem + 4.5vw, 5rem);
 
   /* space */
   --pad-x: clamp(1.25rem, 5vw, 6rem);

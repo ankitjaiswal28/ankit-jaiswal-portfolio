@@ -44,7 +44,7 @@
 .career__year {
   text-align: right;
   font-family: var(--font-display); font-weight: 700; line-height: 0.95;
-  font-size: clamp(2.6rem, 1.2rem + 4.2vw, 5.8rem);
+  font-size: clamp(2.2rem, 1.1rem + 3vw, 4.4rem);
   background: linear-gradient(180deg, var(--text), var(--muted));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -61,4 +61,4 @@
   .career__line { left: 7px; }
   .career__list { gap: 3rem; padding-left: 2.2rem; }
   .career__item { grid-template-columns: 1fr; row-gap: 0.6rem; }
-  .career__year { text-align: left; font-size: 2.6rem; }}
+  .career__year { text-align: left; font-size: 2.2rem; }}

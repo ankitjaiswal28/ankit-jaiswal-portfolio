@@ -29,7 +29,7 @@
 /* long-form statement: body face, ~62 characters a line, 1.55 leading (ui-ux-pro-max readability rules) */
 .about__statement {
   font-family: var(--font-body); font-weight: 500;
-  font-size: clamp(1.15rem, 0.95rem + 0.75vw, 1.6rem); line-height: 1.55; letter-spacing: -0.005em;
+  font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem); line-height: 1.55; letter-spacing: -0.005em;
   max-width: 62ch; color: var(--text);
 }
 /* padding keeps descenders out of the clip; the equal negative margin keeps the split text exactly as tall
@@ -70,7 +70,7 @@
 .about__stat + .about__stat { padding-left: 1.5rem; border-left: 1px solid var(--line); }
 .about__num {
   font-family: var(--font-display); font-weight: 700; line-height: 1;
-  font-size: clamp(2.8rem, 1.6rem + 4vw, 5.5rem);
+  font-size: clamp(2.2rem, 1.3rem + 2.6vw, 4.2rem);
   background: linear-gradient(180deg, var(--text), var(--accent));
   -webkit-background-clip: text; background-clip: text; color: transparent;
   font-variant-numeric: tabular-nums;
