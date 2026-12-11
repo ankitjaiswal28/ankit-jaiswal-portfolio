@@ -53,6 +53,7 @@ export class AvatarStage {
     this.current = null;
     this.look = { x: 0, y: 0, tx: 0, ty: 0 };
     this.scrollPose = 0;
+    this.follow = 1; // how much the head follows the pointer (eased, see frame())
     this.nextBlink = 2;
     this.running = false;
     this._resize = () => this.resize();
@@ -245,7 +246,11 @@ export class AvatarStage {
     const l = this.look;
     l.x += (l.tx - l.x) * 0.08;
     l.y += (l.ty - l.y) * 0.08;
-    const follow = 1 - this.scrollPose;
+    // Pointer follow is for the hero only: in What I Do it eases out, so his head doesn't swing toward
+    // the cursor (usually over the cards on the right) while he stands and turns to the desk.
+    const followTarget = this.mirror ? 0 : 1 - this.scrollPose;
+    this.follow += (followTarget - this.follow) * ease(4);
+    const follow = this.follow;
     if (this.head) {
       this.head.rotation.y += l.x * 0.38 * follow;
       this.head.rotation.x += l.y * 0.18 * follow;

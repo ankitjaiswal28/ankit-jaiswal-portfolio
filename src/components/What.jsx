@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import content from '@/content.js';
 import { loaderDone, avatarReady } from '@/lib/boot.js';
-import { whatPhase, SIT_END } from '@/lib/whatPhase.js';
+import { whatPhase } from '@/lib/whatPhase.js';
 
 export default function What() {
   const ref = useRef(null);
@@ -27,10 +27,14 @@ export default function What() {
         const canvas = root.querySelector('.what__canvas');
         if (stage) root.classList.add('is-live');
 
-        const tl = gsap.timeline({ defaults: { ease: 'none' } })
-          .from(root.querySelector('.what__heading'), { opacity: 0, y: 40, duration: 0.15 }, 0)
-          .from(root.querySelectorAll('.what__card'), { x: 160, opacity: 0, stagger: 0.12, duration: 0.25 }, SIT_END)
-          .set({}, {}, 1); // timeline length 1 = scroll progress
+        // Heading and cards slide in while the section scrolls up into view, so they are in place
+        // by the time the pin starts — the section never shows the avatar alone on an empty stage.
+        const reveal = gsap.timeline({ defaults: { ease: 'power2.out' } })
+          .from(root.querySelector('.what__heading'), { opacity: 0, y: 40, duration: 0.4 }, 0)
+          .from(root.querySelectorAll('.what__card'), { x: 120, opacity: 0, stagger: 0.12, duration: 0.5 }, 0.15);
+        const revealST = ScrollTrigger.create({
+          trigger: root, start: 'top 75%', end: 'top 10%', scrub: 0.6, animation: reveal,
+        });
 
         const apply = (p) => {
           if (!stage) return;
@@ -60,7 +64,7 @@ export default function What() {
         });
 
         const st = ScrollTrigger.create({
-          trigger: pin, pin: true, start: 'top top', end: '+=220%', scrub: 0.6, animation: tl,
+          trigger: pin, pin: true, start: 'top top', end: '+=150%',
           refreshPriority: 1, // measure this pin first: it adds scroll distance above every later section
           onEnter: () => stage?.attach(canvas),
           onEnterBack: () => stage?.attach(canvas),
@@ -74,7 +78,7 @@ export default function What() {
         if (entry.isActive || st.progress > 0) stage?.attach(canvas);
         if (st.progress > 0) apply(st.progress);
 
-        return () => { entry.kill(); root.classList.remove('is-live'); backToHero(); };
+        return () => { entry.kill(); revealST.kill(); root.classList.remove('is-live'); backToHero(); };
       });
     });
     return () => { cancelled = true; mm?.revert(); };
