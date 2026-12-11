@@ -3,6 +3,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 const HEAD = 'mixamorigHead';
 const NECK = 'mixamorigNeck';
+const SPINE = 'mixamorigSpine2';
+const HIPS = 'mixamorigHips';
 const BLINK = ['eyeBlinkLeft', 'eyeBlinkRight'];
 // The `typing` clip is authored ~0.47 m further forward than where `sit` ends (measured from the GLB),
 // so the model is shifted back by this much in proportion to the typing clip's weight.
@@ -10,6 +12,11 @@ const TYPING_Z = -0.47;
 const TURN = 0.6; // rad (~35°) toward the desk at full scroll pose
 const CAM_HERO = { pos: new THREE.Vector3(0, 1.25, 4.4), target: new THREE.Vector3(0, 1.1, 0) };
 const CAM_DESK = { pos: new THREE.Vector3(0, 1.15, 3.6), target: new THREE.Vector3(0.05, 0.8, 0) };
+// Charcoal tint for the `outfit` material (its texture is a white T-shirt and black trousers), so the
+// avatar reads as a dark, more formal outfit that suits the site's dark theme. The trousers stay black.
+const OUTFIT_COLOR = 0x4a4d55;
+const WAVE_SPEED = 0.5; // the wave clip is only 0.57 s long, so play it at half speed (~1.1 s)
+const GESTURE_GAP = [9, 13]; // seconds between repeat waves while he stands idle in the hero
 
 /**
  * Renders Ankit's rigged avatar. Clips: idle | wave | sit | typing.
@@ -55,6 +62,10 @@ export class AvatarStage {
     this.scrollPose = 0;
     this.follow = 1; // how much the head follows the pointer (eased, see frame())
     this.nextBlink = 2;
+    this.lively = false; // breathing sway + repeat waves; heroStart turns this on unless reduced motion
+    this.nextGesture = GESTURE_GAP[0];
+    this.swayTime = 0;
+    this.sway = { spine: 0, roll: 0, hips: 0 };
     this.running = false;
     this._resize = () => this.resize();
     window.addEventListener('resize', this._resize);
@@ -65,12 +76,18 @@ export class AvatarStage {
   async load(buffer) {
     const gltf = await new GLTFLoader().parseAsync(buffer, '');
     this.model = gltf.scene;
-    this.model.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; } });
+    this.model.traverse((o) => {
+      if (!o.isMesh) return;
+      o.frustumCulled = false;
+      for (const m of [o.material].flat()) if (m?.name === 'outfit') m.color.setHex(OUTFIT_COLOR);
+    });
     this.rig.add(this.model);
     this.buildDesk();
 
     this.head = this.model.getObjectByName(HEAD);
     this.neck = this.model.getObjectByName(NECK);
+    this.spine = this.model.getObjectByName(SPINE);
+    this.hips = this.model.getObjectByName(HIPS);
     this.blinkMeshes = [];
     this.model.traverse((o) => {
       if (o.isMesh && o.morphTargetDictionary && BLINK.every((k) => k in o.morphTargetDictionary)) this.blinkMeshes.push(o);
@@ -168,7 +185,7 @@ export class AvatarStage {
     this.rig.add(g);
   }
 
-  play(name, { fade = 0.4, once = false } = {}) {
+  play(name, { fade = 0.4, once = false, timeScale = 1 } = {}) {
     const next = this.actions[name];
     if (!next || next === this.current) return;
     next.reset();
@@ -176,10 +193,15 @@ export class AvatarStage {
     next.clampWhenFinished = once;
     next.enabled = true;
     next.setEffectiveWeight(1);
-    if (this.current) next.crossFadeFrom(this.current, fade, true);
+    next.timeScale = timeScale;
+    // warping would ramp timeScale back to 1 during the fade, so skip it when a custom speed is set
+    if (this.current) next.crossFadeFrom(this.current, fade, timeScale === 1);
     next.play();
     this.current = next;
   }
+
+  /** The hero greeting: one wave at a natural speed, then back to idle (see the 'finished' listener). */
+  wave({ fade = 0.35 } = {}) { this.play('wave', { once: true, fade, timeScale: WAVE_SPEED }); }
 
   /** 0 = facing viewer, 1 = turned toward the desk (used by the What I Do section). */
   setScrollPose(p) { this.scrollPose = THREE.MathUtils.clamp(p, 0, 1); }
@@ -214,7 +236,11 @@ export class AvatarStage {
   frame() {
     const raw = Math.min(this.clock.getDelta(), 0.5);
     const dt = Math.min(raw, 0.05);
+    // Undo last frame's sway first: the mixer skips writing a bone whose pose hasn't changed
+    // (e.g. a clamped or scrubbed clip), and the offset would otherwise keep adding up.
+    this.applySway(-1);
     this.mixer?.update(dt);
+    this.updateLively(dt);
     // frame-rate independent easing (same feel at 30, 60 or 144 Hz)
     const ease = (rate) => 1 - Math.exp(-rate * raw);
 
@@ -264,6 +290,33 @@ export class AvatarStage {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(this.renderer.domElement, 0, 0);
     }
+  }
+
+  /** Gentle breathing and weight shift on top of the clip, plus a repeat wave every ~10 s in the hero. */
+  updateLively(dt) {
+    const calm = this.lively ? (1 - this.scrollPose) * (1 - this.desk) : 0;
+    this.swayTime += dt;
+    const t = this.swayTime;
+    const s = this.sway;
+    s.spine = Math.sin((t * 2 * Math.PI) / 4.2) * 0.025 * calm; // breathing
+    s.roll = Math.sin((t * 2 * Math.PI) / 7) * 0.02 * calm; // slight side lean
+    s.hips = Math.sin((t * 2 * Math.PI) / 9) * 0.04 * calm; // weight shift
+    this.applySway(1);
+
+    const idleInHero = this.lively && !this.mirror && this.scrollPose < 0.02 && this.desk < 0.01
+      && this.current === this.actions.idle;
+    if (!idleInHero) return;
+    this.nextGesture -= dt;
+    if (this.nextGesture <= 0) {
+      this.wave();
+      this.nextGesture = GESTURE_GAP[0] + Math.random() * (GESTURE_GAP[1] - GESTURE_GAP[0]);
+    }
+  }
+
+  applySway(sign) {
+    const s = this.sway;
+    if (this.spine) { this.spine.rotation.x += sign * s.spine; this.spine.rotation.z += sign * s.roll; }
+    if (this.hips) this.hips.rotation.y += sign * s.hips;
   }
 
   blink(dt) {

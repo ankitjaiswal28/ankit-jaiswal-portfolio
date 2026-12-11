@@ -14,7 +14,8 @@ export async function startHero(avatarBuffer, root) {
       if (!webglAvailable()) throw new Error('WebGL2 unavailable');
       stage = new AvatarStage(canvas);
       await stage.load(avatarBuffer);
-      stage.play(reducedMotion() ? 'idle' : 'wave', { once: !reducedMotion(), fade: 0 });
+      if (reducedMotion()) stage.play('idle', { fade: 0 });
+      else { stage.lively = true; stage.wave({ fade: 0 }); }
       window.__avatar = stage;
       if (!coarsePointer()) {
         window.addEventListener('pointermove', (e) => {
