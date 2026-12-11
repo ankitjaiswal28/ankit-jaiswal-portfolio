@@ -12,9 +12,6 @@ const TYPING_Z = -0.47;
 const TURN = 0.6; // rad (~35°) toward the desk at full scroll pose
 const CAM_HERO = { pos: new THREE.Vector3(0, 1.25, 4.4), target: new THREE.Vector3(0, 1.1, 0) };
 const CAM_DESK = { pos: new THREE.Vector3(0, 1.15, 3.6), target: new THREE.Vector3(0.05, 0.8, 0) };
-// Charcoal tint for the `outfit` material (its texture is a white T-shirt and black trousers), so the
-// avatar reads as a dark, more formal outfit that suits the site's dark theme. The trousers stay black.
-const OUTFIT_COLOR = 0x4a4d55;
 const WAVE_SPEED = 0.5; // the wave clip is only 0.57 s long, so play it at half speed (~1.1 s)
 const GESTURE_GAP = [9, 13]; // seconds between repeat waves while he stands idle in the hero
 
@@ -76,11 +73,7 @@ export class AvatarStage {
   async load(buffer) {
     const gltf = await new GLTFLoader().parseAsync(buffer, '');
     this.model = gltf.scene;
-    this.model.traverse((o) => {
-      if (!o.isMesh) return;
-      o.frustumCulled = false;
-      for (const m of [o.material].flat()) if (m?.name === 'outfit') m.color.setHex(OUTFIT_COLOR);
-    });
+    this.model.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; } });
     this.rig.add(this.model);
     this.buildDesk();
 

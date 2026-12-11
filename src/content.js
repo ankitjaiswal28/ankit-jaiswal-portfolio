@@ -8,7 +8,7 @@ const content = {
     title: 'Team Lead · Technical Lead',
     rotating: ['Solution Architect', 'Enterprise Software Engineer', 'Full-Stack Developer'],
     tagline: "Building software that's scalable, secure, and genuinely useful to the people who use it.",
-    experience: '7+ Years',
+    experience: '8+ Years',
     location: 'India · Open to Remote Work',
     email: 'anki28.1996@gmail.com',
     linkedin: 'https://www.linkedin.com/in/ankit-jaiswal-tech/',
@@ -43,7 +43,7 @@ const content = {
   ],
 
   stats: [
-    { value: 7, suffix: '+', label: 'Years Experience' },
+    { value: 8, suffix: '+', label: 'Years Experience' },
     { value: 6, suffix: '', label: 'Enterprise Products' },
     { value: 5, suffix: '', label: 'Industries Served' },
     { value: 5, suffix: '', label: 'Developers Led' },
@@ -386,7 +386,7 @@ const content = {
   // Spec §3 Download Resume. Replace public/resume/Ankit_Jaiswal_Resume.pdf to update (keep the name).
   resume: {
     heading: 'Want the full picture?',
-    sub: 'My resume — 7+ years of enterprise software, in two pages.',
+    sub: 'My resume — 8+ years of enterprise software, in two pages.',
     href: '/resume/Ankit_Jaiswal_Resume.pdf',
     fileName: 'Ankit_Jaiswal_Resume.pdf',
     meta: 'PDF · 2 pages · Updated Dec 2026',
