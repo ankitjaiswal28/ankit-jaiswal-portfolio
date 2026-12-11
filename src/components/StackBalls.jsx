@@ -24,19 +24,24 @@ export default function StackBalls({ className = '' }) {
     let io = null;
     let cancelled = false;
     loaderDone.then(async () => {
-      const { reducedMotion } = await import('@/lib/motion.js');
+      const { reducedMotion, ScrollTrigger } = await import('@/lib/motion.js');
       if (cancelled || reducedMotion() || !hasWebGL()) return;
       const el = ref.current;
+      // Take the ball pit's final (square) size straight away, while the visitor is still at the top.
+      // Switching later, when it scrolled into view, shrank the box by several hundred pixels after the
+      // scroll animations below had measured, so Tech Stack showed an empty gap until you scrolled past it.
+      setLive(true);
+      requestAnimationFrame(() => requestAnimationFrame(() => ScrollTrigger.refresh()));
+      const balls = import('@/three/balls.js'); // fetch the code now, so the box isn't empty when it scrolls in
       let loading = null;
       io = new IntersectionObserver(async ([entry]) => {
         if (!entry.isIntersecting) { stage?.stop(); return; }
         if (!stage) {
-          loading ??= import('@/three/balls.js').then(({ BallsStage }) => {
+          loading ??= balls.then(({ BallsStage }) => {
             if (cancelled) return null;
             const items = stack.balls.map((name) => ({ name, path: STACK_ICONS[name] || null }));
             stage = new BallsStage(el.querySelector('.stack__canvas'), items);
             window.__balls = stage;
-            setLive(true);
             return stage;
           });
           await loading;
